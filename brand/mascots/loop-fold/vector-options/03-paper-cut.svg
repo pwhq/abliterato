@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="paper-title paper-desc">
+  <title id="paper-title">Abliterato: Paper cut</title>
+  <desc id="paper-desc">A folded-paper interpretation with a punched angular loop, an ivory front, a pink underside, and a blue side plane.</desc>
+  <defs>
+    <path id="paper-shape" fill-rule="evenodd" clip-rule="evenodd" d="
+      M92 78 L95 48 L109 29 L138 20 L158 29 L174 48 L169 75
+      L187 91 L195 132 L197 151 L204 177 L199 198 L192 209 L169 216
+      L162 228 L146 232 L136 219 L111 220 L99 230 L83 229 L79 216
+      L59 206 L54 179 L58 160 L50 146 L54 131 L67 120 L76 94 Z
+      M113 68 L115 55 L124 44 L136 40 L147 47 L151 57 L148 70 L133 66 Z"/>
+    <clipPath id="paper-cutout"><use href="#paper-shape" clip-rule="evenodd"/></clipPath>
+  </defs>
+  <use href="#paper-shape" fill="#FAF8F2"/>
+  <g clip-path="url(#paper-cutout)">
+    <path fill="#8DB9E7" d="M138 20 L158 29 L174 48 L169 75 L187 91 L195 132 L197 151 L204 177 L199 198 L192 209 L169 216 L162 228 L146 232 L151 214 L177 198 L185 184 L177 172 L180 163 L171 103 L158 81 L158 52 Z"/>
+    <path fill="#8DB9E7" d="M104 73 L109 50 L122 37 L138 33 L151 45 L153 58 L144 49 L135 43 L125 47 L118 57 L117 70 Z"/>
+    <path fill="#E9A5BE" d="M50 146 L64 149 L85 131 L81 146 L64 166 L58 179 Z M54 179 L68 198 L100 209 L151 214 L136 219 L111 220 L99 230 L83 229 L79 216 L59 206 Z"/>
+    <path fill="#E9A5BE" d="M169 154 L185 172 L198 163 L204 177 L188 184 Z"/>
+  </g>
+  <use href="#paper-shape" fill="none" stroke="#2E2767" stroke-width="2.4" stroke-linejoin="round"/>
+  <g fill="none" stroke="#2E2767" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="2.1" d="M54 131 L73 123 L85 131 L81 141 L64 155 M169 154 L186 174 L201 168 M79 216 L111 220 M146 217 L169 216"/>
+    <path stroke-width="2.6" d="M107 125 Q114 132 123 125"/>
+  </g>
+  <g fill="#2E2767">
+    <circle cx="97" cy="112" r="4.5"/><circle cx="139" cy="115" r="4.5"/>
+    <path transform="translate(111 183) rotate(-4)" d="M-1.2 .2 a2.8 2.8 0 1 1 2.4 0 l1 4.5 h-4.4 Z"/>
+  </g>
+</svg>

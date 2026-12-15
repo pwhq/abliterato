@@ -1,0 +1,3830 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`tool and API contracts openapi document is stable 1`] = `
+{
+  "components": {
+    "schemas": {
+      "EngineStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "busy": {
+            "description": "The daemon is serving another request right now.",
+            "type": "boolean",
+          },
+          "current_version": {
+            "description": "Engine code version on disk.",
+            "type": [
+              "string",
+              "null",
+            ],
+          },
+          "idle_timeout_min": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer",
+          },
+          "loaded": {
+            "description": "Weights are in memory (the first generation loads them, about 10-15 s).",
+            "type": "boolean",
+          },
+          "memory_note": {
+            "type": "string",
+          },
+          "pid": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer",
+              },
+              {
+                "type": "null",
+              },
+            ],
+          },
+          "restarted": {
+            "description": "A stale daemon was restarted by this status check.",
+            "type": "boolean",
+          },
+          "running": {
+            "description": "A daemon process is listening on the unix socket.",
+            "type": "boolean",
+          },
+          "socket": {
+            "type": "string",
+          },
+          "stale": {
+            "description": "The daemon runs older code; the next run restarts it automatically.",
+            "type": "boolean",
+          },
+          "version": {
+            "description": "Engine code version the daemon runs.",
+            "type": [
+              "string",
+              "null",
+            ],
+          },
+        },
+        "required": [
+          "running",
+          "busy",
+          "loaded",
+          "pid",
+          "version",
+          "current_version",
+          "stale",
+          "restarted",
+          "socket",
+          "idle_timeout_min",
+          "memory_note",
+        ],
+        "type": "object",
+      },
+      "Error": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": "string",
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string",
+            },
+            "propertyNames": {
+              "type": "string",
+            },
+            "type": "object",
+          },
+        },
+        "required": [
+          "error",
+        ],
+        "type": "object",
+      },
+      "Job": {
+        "additionalProperties": false,
+        "properties": {
+          "created": {
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "type": "string",
+          },
+          "errors": {
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "exit": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "code": {
+                    "anyOf": [
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer",
+                      },
+                      {
+                        "type": "null",
+                      },
+                    ],
+                  },
+                  "signal": {
+                    "type": [
+                      "string",
+                      "null",
+                    ],
+                  },
+                },
+                "required": [
+                  "code",
+                  "signal",
+                ],
+                "type": "object",
+              },
+              {
+                "type": "null",
+              },
+            ],
+          },
+          "expected": {
+            "description": "Images this job should produce.",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer",
+          },
+          "failures": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "error": {
+                  "type": "string",
+                },
+                "source": {
+                  "type": [
+                    "string",
+                    "null",
+                  ],
+                },
+              },
+              "required": [
+                "source",
+                "error",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "finished": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                "type": "string",
+              },
+              {
+                "type": "null",
+              },
+            ],
+          },
+          "id": {
+            "type": "string",
+          },
+          "images": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "h": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    {
+                      "type": "null",
+                    },
+                  ],
+                },
+                "name": {
+                  "description": "File name inside the run folder.",
+                  "type": "string",
+                },
+                "path": {
+                  "description": "Absolute path on the computer running the engine.",
+                  "type": "string",
+                },
+                "resource": {
+                  "description": "MCP resource URI for the PNG.",
+                  "type": "string",
+                },
+                "url": {
+                  "description": "REST path to fetch the PNG (add ?w= for a smaller preview).",
+                  "type": "string",
+                },
+                "w": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    {
+                      "type": "null",
+                    },
+                  ],
+                },
+              },
+              "required": [
+                "name",
+                "path",
+                "w",
+                "h",
+                "url",
+                "resource",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "kind": {
+            "enum": [
+              "generate",
+              "edit",
+            ],
+            "type": "string",
+          },
+          "progress": {
+            "additionalProperties": false,
+            "properties": {
+              "done": {
+                "description": "Images finished so far.",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer",
+              },
+              "eta": {
+                "description": "Engine estimate for the rest of the run, as printed (e.g. 1m20s).",
+                "type": [
+                  "string",
+                  "null",
+                ],
+              },
+              "phase": {
+                "enum": [
+                  "queued",
+                  "starting",
+                  "waiting_for_engine",
+                  "loading",
+                  "generating",
+                  "finished",
+                ],
+                "type": "string",
+              },
+              "step": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "k": {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer",
+                      },
+                      "n": {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer",
+                      },
+                    },
+                    "required": [
+                      "k",
+                      "n",
+                    ],
+                    "type": "object",
+                  },
+                  {
+                    "type": "null",
+                  },
+                ],
+                "description": "Denoising step of the current image, when visible.",
+              },
+              "text": {
+                "description": "The engine's last progress line.",
+                "type": [
+                  "string",
+                  "null",
+                ],
+              },
+              "total": {
+                "description": "Images expected.",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer",
+              },
+            },
+            "required": [
+              "done",
+              "total",
+              "eta",
+              "phase",
+              "step",
+              "text",
+            ],
+            "type": "object",
+          },
+          "queue_position": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer",
+              },
+              {
+                "type": "null",
+              },
+            ],
+            "description": "0 = running next; null once started.",
+          },
+          "run_dir": {
+            "type": "string",
+          },
+          "run_id": {
+            "description": "The run folder name under outputs/; use it with get_run and get_image.",
+            "type": "string",
+          },
+          "started": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                "type": "string",
+              },
+              {
+                "type": "null",
+              },
+            ],
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed",
+              "cancelled",
+            ],
+            "type": "string",
+          },
+          "timed_out": {
+            "description": "Set when a wait ended before the job did; the job keeps running.",
+            "type": "boolean",
+          },
+        },
+        "required": [
+          "id",
+          "kind",
+          "state",
+          "created",
+          "started",
+          "finished",
+          "run_id",
+          "run_dir",
+          "queue_position",
+          "expected",
+          "progress",
+          "images",
+          "errors",
+          "failures",
+          "exit",
+        ],
+        "type": "object",
+      },
+      "Run": {
+        "additionalProperties": false,
+        "properties": {
+          "created": {
+            "type": "string",
+          },
+          "deleted": {
+            "description": "Images the desktop app moved to the Trash.",
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "dir": {
+            "type": "string",
+          },
+          "failures": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "error": {
+                  "type": "string",
+                },
+                "source": {
+                  "type": [
+                    "string",
+                    "null",
+                  ],
+                },
+              },
+              "required": [
+                "source",
+                "error",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "has_meta": {
+            "description": "False when run.json is missing (a run in progress or an old folder).",
+            "type": "boolean",
+          },
+          "id": {
+            "type": "string",
+          },
+          "images": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "h": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    {
+                      "type": "null",
+                    },
+                  ],
+                },
+                "name": {
+                  "type": "string",
+                },
+                "path": {
+                  "type": "string",
+                },
+                "resource": {
+                  "type": "string",
+                },
+                "seconds": {
+                  "type": [
+                    "number",
+                    "null",
+                  ],
+                },
+                "seed": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    {
+                      "type": "null",
+                    },
+                  ],
+                },
+                "source": {
+                  "description": "For edits, the image that was edited.",
+                  "type": [
+                    "string",
+                    "null",
+                  ],
+                },
+                "url": {
+                  "type": "string",
+                },
+                "w": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    {
+                      "type": "null",
+                    },
+                  ],
+                },
+              },
+              "required": [
+                "name",
+                "path",
+                "w",
+                "h",
+                "seed",
+                "source",
+                "seconds",
+                "url",
+                "resource",
+              ],
+              "type": "object",
+            },
+            "type": "array",
+          },
+          "kind": {
+            "enum": [
+              "generate",
+              "edit",
+            ],
+            "type": "string",
+          },
+          "prompt": {
+            "type": "string",
+          },
+          "reference_images": {
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "seeds": {
+            "items": {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer",
+            },
+            "type": "array",
+          },
+          "settings": {
+            "additionalProperties": {},
+            "propertyNames": {
+              "type": "string",
+            },
+            "type": "object",
+          },
+          "sources": {
+            "items": {
+              "type": "string",
+            },
+            "type": "array",
+          },
+          "timings": {
+            "additionalProperties": {},
+            "propertyNames": {
+              "type": "string",
+            },
+            "type": "object",
+          },
+        },
+        "required": [
+          "id",
+          "dir",
+          "created",
+          "kind",
+          "prompt",
+          "settings",
+          "seeds",
+          "sources",
+          "reference_images",
+          "images",
+          "failures",
+          "timings",
+          "deleted",
+          "has_meta",
+        ],
+        "type": "object",
+      },
+    },
+  },
+  "info": {
+    "description": "Local, offline image generation and editing. The same capabilities are exposed as MCP tools at POST /mcp; operations carry x-mcp-tool.",
+    "title": "Abliterato",
+    "version": "1.0.0",
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/edit": {
+      "post": {
+        "description": "JSON with absolute local paths, or multipart/form-data with an \`input\` JSON part (inputs may be omitted) and \`files\` parts that are staged for the engine.",
+        "operationId": "edit",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "combine": {
+                    "default": "references",
+                    "description": "With several files: 'references' = one edit using all of them (first is the source), 'each' = edit every file separately.",
+                    "enum": [
+                      "references",
+                      "each",
+                    ],
+                    "type": "string",
+                  },
+                  "count": {
+                    "default": 1,
+                    "description": "Images per prompt (seeds run consecutively).",
+                    "maximum": 16,
+                    "minimum": 1,
+                    "type": "integer",
+                  },
+                  "inputs": {
+                    "description": "Absolute local paths: image files and/or folders. A folder = one edit per image inside it; files next to a folder are extra references for every edit; files only = one multi-reference edit unless combine is 'each'.",
+                    "items": {
+                      "minLength": 1,
+                      "type": "string",
+                    },
+                    "maxItems": 10,
+                    "minItems": 1,
+                    "type": "array",
+                  },
+                  "mask": {
+                    "description": "Absolute path of an inpaint mask: white = repaint, black = keep.",
+                    "type": "string",
+                  },
+                  "prompt": {
+                    "description": "What to make, or for edits, what to change and what to keep.",
+                    "maxLength": 4000,
+                    "minLength": 1,
+                    "type": "string",
+                  },
+                  "quality": {
+                    "default": "fast",
+                    "description": "fast = 4-step Lightning; hq = 40 steps. Inference time depends on the hardware.",
+                    "enum": [
+                      "fast",
+                      "hq",
+                    ],
+                    "type": "string",
+                  },
+                  "recursive": {
+                    "default": false,
+                    "description": "Include images in subfolders of folder inputs.",
+                    "type": "boolean",
+                  },
+                  "res": {
+                    "default": 1024,
+                    "description": "Pixel budget for the output (768 is about twice as fast).",
+                    "enum": [
+                      768,
+                      1024,
+                    ],
+                    "type": "number",
+                  },
+                  "seed": {
+                    "description": "First seed; omitted = random.",
+                    "maximum": 2147483647,
+                    "minimum": 0,
+                    "type": "integer",
+                  },
+                  "strength": {
+                    "default": 1,
+                    "description": "How far from the source to go; below 1 keeps more of it.",
+                    "maximum": 1,
+                    "minimum": 0.05,
+                    "type": "number",
+                  },
+                  "uncensored": {
+                    "anyOf": [
+                      {
+                        "type": "boolean",
+                      },
+                      {
+                        "maximum": 2,
+                        "minimum": 0,
+                        "type": "number",
+                      },
+                    ],
+                    "default": false,
+                    "description": "Add the uncensored LoRA. true = engine default scale (0.5 fast, 1.0 hq); a number 0-2 sets the scale.",
+                  },
+                },
+                "required": [
+                  "prompt",
+                  "inputs",
+                ],
+                "type": "object",
+              },
+            },
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "files": {
+                    "items": {
+                      "format": "binary",
+                      "type": "string",
+                    },
+                    "type": "array",
+                  },
+                  "input": {
+                    "description": "JSON matching the application/json body; \`inputs\` may be omitted.",
+                    "type": "string",
+                  },
+                },
+                "type": "object",
+              },
+            },
+          },
+          "required": true,
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "created": {
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                      "type": "string",
+                    },
+                    "errors": {
+                      "items": {
+                        "type": "string",
+                      },
+                      "type": "array",
+                    },
+                    "exit": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "code": {
+                              "anyOf": [
+                                {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                                {
+                                  "type": "null",
+                                },
+                              ],
+                            },
+                            "signal": {
+                              "type": [
+                                "string",
+                                "null",
+                              ],
+                            },
+                          },
+                          "required": [
+                            "code",
+                            "signal",
+                          ],
+                          "type": "object",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "expected": {
+                      "description": "Images this job should produce.",
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    "failures": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "error": {
+                            "type": "string",
+                          },
+                          "source": {
+                            "type": [
+                              "string",
+                              "null",
+                            ],
+                          },
+                        },
+                        "required": [
+                          "source",
+                          "error",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                    "finished": {
+                      "anyOf": [
+                        {
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                          "type": "string",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "id": {
+                      "type": "string",
+                    },
+                    "images": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "h": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                          "name": {
+                            "description": "File name inside the run folder.",
+                            "type": "string",
+                          },
+                          "path": {
+                            "description": "Absolute path on the computer running the engine.",
+                            "type": "string",
+                          },
+                          "resource": {
+                            "description": "MCP resource URI for the PNG.",
+                            "type": "string",
+                          },
+                          "url": {
+                            "description": "REST path to fetch the PNG (add ?w= for a smaller preview).",
+                            "type": "string",
+                          },
+                          "w": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                        },
+                        "required": [
+                          "name",
+                          "path",
+                          "w",
+                          "h",
+                          "url",
+                          "resource",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                    "kind": {
+                      "enum": [
+                        "generate",
+                        "edit",
+                      ],
+                      "type": "string",
+                    },
+                    "progress": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "done": {
+                          "description": "Images finished so far.",
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                        "eta": {
+                          "description": "Engine estimate for the rest of the run, as printed (e.g. 1m20s).",
+                          "type": [
+                            "string",
+                            "null",
+                          ],
+                        },
+                        "phase": {
+                          "enum": [
+                            "queued",
+                            "starting",
+                            "waiting_for_engine",
+                            "loading",
+                            "generating",
+                            "finished",
+                          ],
+                          "type": "string",
+                        },
+                        "step": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "k": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                                "n": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                              },
+                              "required": [
+                                "k",
+                                "n",
+                              ],
+                              "type": "object",
+                            },
+                            {
+                              "type": "null",
+                            },
+                          ],
+                          "description": "Denoising step of the current image, when visible.",
+                        },
+                        "text": {
+                          "description": "The engine's last progress line.",
+                          "type": [
+                            "string",
+                            "null",
+                          ],
+                        },
+                        "total": {
+                          "description": "Images expected.",
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                      },
+                      "required": [
+                        "done",
+                        "total",
+                        "eta",
+                        "phase",
+                        "step",
+                        "text",
+                      ],
+                      "type": "object",
+                    },
+                    "queue_position": {
+                      "anyOf": [
+                        {
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                      "description": "0 = running next; null once started.",
+                    },
+                    "run_dir": {
+                      "type": "string",
+                    },
+                    "run_id": {
+                      "description": "The run folder name under outputs/; use it with get_run and get_image.",
+                      "type": "string",
+                    },
+                    "started": {
+                      "anyOf": [
+                        {
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                          "type": "string",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "state": {
+                      "enum": [
+                        "queued",
+                        "running",
+                        "done",
+                        "failed",
+                        "cancelled",
+                      ],
+                      "type": "string",
+                    },
+                    "timed_out": {
+                      "description": "Set when a wait ended before the job did; the job keeps running.",
+                      "type": "boolean",
+                    },
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "state",
+                    "created",
+                    "started",
+                    "finished",
+                    "run_id",
+                    "run_dir",
+                    "queue_position",
+                    "expected",
+                    "progress",
+                    "images",
+                    "errors",
+                    "failures",
+                    "exit",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "Queue an image-editing job.",
+        "x-mcp-tool": "edit_image",
+      },
+    },
+    "/v1/engine": {
+      "get": {
+        "operationId": "engineStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "busy": {
+                      "description": "The daemon is serving another request right now.",
+                      "type": "boolean",
+                    },
+                    "current_version": {
+                      "description": "Engine code version on disk.",
+                      "type": [
+                        "string",
+                        "null",
+                      ],
+                    },
+                    "idle_timeout_min": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    "loaded": {
+                      "description": "Weights are in memory (the first generation loads them, about 10-15 s).",
+                      "type": "boolean",
+                    },
+                    "memory_note": {
+                      "type": "string",
+                    },
+                    "pid": {
+                      "anyOf": [
+                        {
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "restarted": {
+                      "description": "A stale daemon was restarted by this status check.",
+                      "type": "boolean",
+                    },
+                    "running": {
+                      "description": "A daemon process is listening on the unix socket.",
+                      "type": "boolean",
+                    },
+                    "socket": {
+                      "type": "string",
+                    },
+                    "stale": {
+                      "description": "The daemon runs older code; the next run restarts it automatically.",
+                      "type": "boolean",
+                    },
+                    "version": {
+                      "description": "Engine code version the daemon runs.",
+                      "type": [
+                        "string",
+                        "null",
+                      ],
+                    },
+                  },
+                  "required": [
+                    "running",
+                    "busy",
+                    "loaded",
+                    "pid",
+                    "version",
+                    "current_version",
+                    "stale",
+                    "restarted",
+                    "socket",
+                    "idle_timeout_min",
+                    "memory_note",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "Model daemon status.",
+        "x-mcp-tool": "engine_status",
+      },
+    },
+    "/v1/engine/load": {
+      "post": {
+        "operationId": "engineLoad",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "busy": {
+                      "description": "The daemon is serving another request right now.",
+                      "type": "boolean",
+                    },
+                    "current_version": {
+                      "description": "Engine code version on disk.",
+                      "type": [
+                        "string",
+                        "null",
+                      ],
+                    },
+                    "idle_timeout_min": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    "loaded": {
+                      "description": "Weights are in memory (the first generation loads them, about 10-15 s).",
+                      "type": "boolean",
+                    },
+                    "memory_note": {
+                      "type": "string",
+                    },
+                    "pid": {
+                      "anyOf": [
+                        {
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "restarted": {
+                      "description": "A stale daemon was restarted by this status check.",
+                      "type": "boolean",
+                    },
+                    "running": {
+                      "description": "A daemon process is listening on the unix socket.",
+                      "type": "boolean",
+                    },
+                    "socket": {
+                      "type": "string",
+                    },
+                    "stale": {
+                      "description": "The daemon runs older code; the next run restarts it automatically.",
+                      "type": "boolean",
+                    },
+                    "version": {
+                      "description": "Engine code version the daemon runs.",
+                      "type": [
+                        "string",
+                        "null",
+                      ],
+                    },
+                  },
+                  "required": [
+                    "running",
+                    "busy",
+                    "loaded",
+                    "pid",
+                    "version",
+                    "current_version",
+                    "stale",
+                    "restarted",
+                    "socket",
+                    "idle_timeout_min",
+                    "memory_note",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "Start the daemon so runs skip the model load.",
+        "x-mcp-tool": "engine_load",
+      },
+    },
+    "/v1/engine/unload": {
+      "post": {
+        "operationId": "engineUnload",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "force": {
+                    "default": false,
+                    "description": "Unload even while a job is running (the job will fail).",
+                    "type": "boolean",
+                  },
+                },
+                "type": "object",
+              },
+            },
+          },
+          "required": true,
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "busy": {
+                      "description": "The daemon is serving another request right now.",
+                      "type": "boolean",
+                    },
+                    "current_version": {
+                      "description": "Engine code version on disk.",
+                      "type": [
+                        "string",
+                        "null",
+                      ],
+                    },
+                    "idle_timeout_min": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    "loaded": {
+                      "description": "Weights are in memory (the first generation loads them, about 10-15 s).",
+                      "type": "boolean",
+                    },
+                    "memory_note": {
+                      "type": "string",
+                    },
+                    "pid": {
+                      "anyOf": [
+                        {
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "restarted": {
+                      "description": "A stale daemon was restarted by this status check.",
+                      "type": "boolean",
+                    },
+                    "running": {
+                      "description": "A daemon process is listening on the unix socket.",
+                      "type": "boolean",
+                    },
+                    "socket": {
+                      "type": "string",
+                    },
+                    "stale": {
+                      "description": "The daemon runs older code; the next run restarts it automatically.",
+                      "type": "boolean",
+                    },
+                    "version": {
+                      "description": "Engine code version the daemon runs.",
+                      "type": [
+                        "string",
+                        "null",
+                      ],
+                    },
+                  },
+                  "required": [
+                    "running",
+                    "busy",
+                    "loaded",
+                    "pid",
+                    "version",
+                    "current_version",
+                    "stale",
+                    "restarted",
+                    "socket",
+                    "idle_timeout_min",
+                    "memory_note",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "Stop the daemon and free its memory.",
+        "x-mcp-tool": "engine_unload",
+      },
+    },
+    "/v1/generate": {
+      "post": {
+        "description": "Returns the job at once (202). Poll GET /v1/jobs/{id}?wait=… or stream /v1/jobs/{id}/events.",
+        "operationId": "generate",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "count": {
+                    "default": 1,
+                    "description": "Images per prompt (seeds run consecutively).",
+                    "maximum": 16,
+                    "minimum": 1,
+                    "type": "integer",
+                  },
+                  "prompt": {
+                    "description": "What to make, or for edits, what to change and what to keep.",
+                    "maxLength": 4000,
+                    "minLength": 1,
+                    "type": "string",
+                  },
+                  "quality": {
+                    "default": "fast",
+                    "description": "fast = 4-step Lightning; hq = 40 steps. Inference time depends on the hardware.",
+                    "enum": [
+                      "fast",
+                      "hq",
+                    ],
+                    "type": "string",
+                  },
+                  "seed": {
+                    "description": "First seed; omitted = random.",
+                    "maximum": 2147483647,
+                    "minimum": 0,
+                    "type": "integer",
+                  },
+                  "size": {
+                    "default": "1024x1024",
+                    "description": "Output size in pixels.",
+                    "enum": [
+                      "1024x1024",
+                      "768x768",
+                      "1152x864",
+                      "864x1152",
+                      "1344x768",
+                      "768x1344",
+                    ],
+                    "type": "string",
+                  },
+                  "uncensored": {
+                    "anyOf": [
+                      {
+                        "type": "boolean",
+                      },
+                      {
+                        "maximum": 2,
+                        "minimum": 0,
+                        "type": "number",
+                      },
+                    ],
+                    "default": false,
+                    "description": "Add the uncensored LoRA. true = engine default scale (0.5 fast, 1.0 hq); a number 0-2 sets the scale.",
+                  },
+                },
+                "required": [
+                  "prompt",
+                ],
+                "type": "object",
+              },
+            },
+          },
+          "required": true,
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "created": {
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                      "type": "string",
+                    },
+                    "errors": {
+                      "items": {
+                        "type": "string",
+                      },
+                      "type": "array",
+                    },
+                    "exit": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "code": {
+                              "anyOf": [
+                                {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                                {
+                                  "type": "null",
+                                },
+                              ],
+                            },
+                            "signal": {
+                              "type": [
+                                "string",
+                                "null",
+                              ],
+                            },
+                          },
+                          "required": [
+                            "code",
+                            "signal",
+                          ],
+                          "type": "object",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "expected": {
+                      "description": "Images this job should produce.",
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    "failures": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "error": {
+                            "type": "string",
+                          },
+                          "source": {
+                            "type": [
+                              "string",
+                              "null",
+                            ],
+                          },
+                        },
+                        "required": [
+                          "source",
+                          "error",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                    "finished": {
+                      "anyOf": [
+                        {
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                          "type": "string",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "id": {
+                      "type": "string",
+                    },
+                    "images": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "h": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                          "name": {
+                            "description": "File name inside the run folder.",
+                            "type": "string",
+                          },
+                          "path": {
+                            "description": "Absolute path on the computer running the engine.",
+                            "type": "string",
+                          },
+                          "resource": {
+                            "description": "MCP resource URI for the PNG.",
+                            "type": "string",
+                          },
+                          "url": {
+                            "description": "REST path to fetch the PNG (add ?w= for a smaller preview).",
+                            "type": "string",
+                          },
+                          "w": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                        },
+                        "required": [
+                          "name",
+                          "path",
+                          "w",
+                          "h",
+                          "url",
+                          "resource",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                    "kind": {
+                      "enum": [
+                        "generate",
+                        "edit",
+                      ],
+                      "type": "string",
+                    },
+                    "progress": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "done": {
+                          "description": "Images finished so far.",
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                        "eta": {
+                          "description": "Engine estimate for the rest of the run, as printed (e.g. 1m20s).",
+                          "type": [
+                            "string",
+                            "null",
+                          ],
+                        },
+                        "phase": {
+                          "enum": [
+                            "queued",
+                            "starting",
+                            "waiting_for_engine",
+                            "loading",
+                            "generating",
+                            "finished",
+                          ],
+                          "type": "string",
+                        },
+                        "step": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "k": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                                "n": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                              },
+                              "required": [
+                                "k",
+                                "n",
+                              ],
+                              "type": "object",
+                            },
+                            {
+                              "type": "null",
+                            },
+                          ],
+                          "description": "Denoising step of the current image, when visible.",
+                        },
+                        "text": {
+                          "description": "The engine's last progress line.",
+                          "type": [
+                            "string",
+                            "null",
+                          ],
+                        },
+                        "total": {
+                          "description": "Images expected.",
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                      },
+                      "required": [
+                        "done",
+                        "total",
+                        "eta",
+                        "phase",
+                        "step",
+                        "text",
+                      ],
+                      "type": "object",
+                    },
+                    "queue_position": {
+                      "anyOf": [
+                        {
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                      "description": "0 = running next; null once started.",
+                    },
+                    "run_dir": {
+                      "type": "string",
+                    },
+                    "run_id": {
+                      "description": "The run folder name under outputs/; use it with get_run and get_image.",
+                      "type": "string",
+                    },
+                    "started": {
+                      "anyOf": [
+                        {
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                          "type": "string",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "state": {
+                      "enum": [
+                        "queued",
+                        "running",
+                        "done",
+                        "failed",
+                        "cancelled",
+                      ],
+                      "type": "string",
+                    },
+                    "timed_out": {
+                      "description": "Set when a wait ended before the job did; the job keeps running.",
+                      "type": "boolean",
+                    },
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "state",
+                    "created",
+                    "started",
+                    "finished",
+                    "run_id",
+                    "run_dir",
+                    "queue_position",
+                    "expected",
+                    "progress",
+                    "images",
+                    "errors",
+                    "failures",
+                    "exit",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "Queue a text-to-image job.",
+        "x-mcp-tool": "generate_image",
+      },
+    },
+    "/v1/health": {
+      "get": {
+        "operationId": "health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "engine": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "running": {
+                          "type": "boolean",
+                        },
+                      },
+                      "required": [
+                        "running",
+                      ],
+                      "type": "object",
+                    },
+                    "home": {
+                      "type": "string",
+                    },
+                    "source": {
+                      "type": "string",
+                    },
+                    "status": {
+                      "const": "ok",
+                      "type": "string",
+                    },
+                    "version": {
+                      "type": "string",
+                    },
+                  },
+                  "required": [
+                    "status",
+                    "version",
+                    "home",
+                    "source",
+                    "engine",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "Liveness and where the engine lives.",
+      },
+    },
+    "/v1/jobs": {
+      "get": {
+        "operationId": "listJobs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "created": {
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                            "type": "string",
+                          },
+                          "errors": {
+                            "items": {
+                              "type": "string",
+                            },
+                            "type": "array",
+                          },
+                          "exit": {
+                            "anyOf": [
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "code": {
+                                    "anyOf": [
+                                      {
+                                        "maximum": 9007199254740991,
+                                        "minimum": -9007199254740991,
+                                        "type": "integer",
+                                      },
+                                      {
+                                        "type": "null",
+                                      },
+                                    ],
+                                  },
+                                  "signal": {
+                                    "type": [
+                                      "string",
+                                      "null",
+                                    ],
+                                  },
+                                },
+                                "required": [
+                                  "code",
+                                  "signal",
+                                ],
+                                "type": "object",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                          "expected": {
+                            "description": "Images this job should produce.",
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991,
+                            "type": "integer",
+                          },
+                          "failures": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "error": {
+                                  "type": "string",
+                                },
+                                "source": {
+                                  "type": [
+                                    "string",
+                                    "null",
+                                  ],
+                                },
+                              },
+                              "required": [
+                                "source",
+                                "error",
+                              ],
+                              "type": "object",
+                            },
+                            "type": "array",
+                          },
+                          "finished": {
+                            "anyOf": [
+                              {
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                "type": "string",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                          "id": {
+                            "type": "string",
+                          },
+                          "images": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "h": {
+                                  "anyOf": [
+                                    {
+                                      "maximum": 9007199254740991,
+                                      "minimum": -9007199254740991,
+                                      "type": "integer",
+                                    },
+                                    {
+                                      "type": "null",
+                                    },
+                                  ],
+                                },
+                                "name": {
+                                  "description": "File name inside the run folder.",
+                                  "type": "string",
+                                },
+                                "path": {
+                                  "description": "Absolute path on the computer running the engine.",
+                                  "type": "string",
+                                },
+                                "resource": {
+                                  "description": "MCP resource URI for the PNG.",
+                                  "type": "string",
+                                },
+                                "url": {
+                                  "description": "REST path to fetch the PNG (add ?w= for a smaller preview).",
+                                  "type": "string",
+                                },
+                                "w": {
+                                  "anyOf": [
+                                    {
+                                      "maximum": 9007199254740991,
+                                      "minimum": -9007199254740991,
+                                      "type": "integer",
+                                    },
+                                    {
+                                      "type": "null",
+                                    },
+                                  ],
+                                },
+                              },
+                              "required": [
+                                "name",
+                                "path",
+                                "w",
+                                "h",
+                                "url",
+                                "resource",
+                              ],
+                              "type": "object",
+                            },
+                            "type": "array",
+                          },
+                          "kind": {
+                            "enum": [
+                              "generate",
+                              "edit",
+                            ],
+                            "type": "string",
+                          },
+                          "progress": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "done": {
+                                "description": "Images finished so far.",
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              "eta": {
+                                "description": "Engine estimate for the rest of the run, as printed (e.g. 1m20s).",
+                                "type": [
+                                  "string",
+                                  "null",
+                                ],
+                              },
+                              "phase": {
+                                "enum": [
+                                  "queued",
+                                  "starting",
+                                  "waiting_for_engine",
+                                  "loading",
+                                  "generating",
+                                  "finished",
+                                ],
+                                "type": "string",
+                              },
+                              "step": {
+                                "anyOf": [
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "k": {
+                                        "maximum": 9007199254740991,
+                                        "minimum": -9007199254740991,
+                                        "type": "integer",
+                                      },
+                                      "n": {
+                                        "maximum": 9007199254740991,
+                                        "minimum": -9007199254740991,
+                                        "type": "integer",
+                                      },
+                                    },
+                                    "required": [
+                                      "k",
+                                      "n",
+                                    ],
+                                    "type": "object",
+                                  },
+                                  {
+                                    "type": "null",
+                                  },
+                                ],
+                                "description": "Denoising step of the current image, when visible.",
+                              },
+                              "text": {
+                                "description": "The engine's last progress line.",
+                                "type": [
+                                  "string",
+                                  "null",
+                                ],
+                              },
+                              "total": {
+                                "description": "Images expected.",
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                            },
+                            "required": [
+                              "done",
+                              "total",
+                              "eta",
+                              "phase",
+                              "step",
+                              "text",
+                            ],
+                            "type": "object",
+                          },
+                          "queue_position": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                            "description": "0 = running next; null once started.",
+                          },
+                          "run_dir": {
+                            "type": "string",
+                          },
+                          "run_id": {
+                            "description": "The run folder name under outputs/; use it with get_run and get_image.",
+                            "type": "string",
+                          },
+                          "started": {
+                            "anyOf": [
+                              {
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                "type": "string",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                          "state": {
+                            "enum": [
+                              "queued",
+                              "running",
+                              "done",
+                              "failed",
+                              "cancelled",
+                            ],
+                            "type": "string",
+                          },
+                          "timed_out": {
+                            "description": "Set when a wait ended before the job did; the job keeps running.",
+                            "type": "boolean",
+                          },
+                        },
+                        "required": [
+                          "id",
+                          "kind",
+                          "state",
+                          "created",
+                          "started",
+                          "finished",
+                          "run_id",
+                          "run_dir",
+                          "queue_position",
+                          "expected",
+                          "progress",
+                          "images",
+                          "errors",
+                          "failures",
+                          "exit",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                  },
+                  "required": [
+                    "items",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "Jobs this server process knows about.",
+      },
+    },
+    "/v1/jobs/{id}": {
+      "delete": {
+        "operationId": "cancelJob",
+        "parameters": [
+          {
+            "description": "Job id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "created": {
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                      "type": "string",
+                    },
+                    "errors": {
+                      "items": {
+                        "type": "string",
+                      },
+                      "type": "array",
+                    },
+                    "exit": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "code": {
+                              "anyOf": [
+                                {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                                {
+                                  "type": "null",
+                                },
+                              ],
+                            },
+                            "signal": {
+                              "type": [
+                                "string",
+                                "null",
+                              ],
+                            },
+                          },
+                          "required": [
+                            "code",
+                            "signal",
+                          ],
+                          "type": "object",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "expected": {
+                      "description": "Images this job should produce.",
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    "failures": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "error": {
+                            "type": "string",
+                          },
+                          "source": {
+                            "type": [
+                              "string",
+                              "null",
+                            ],
+                          },
+                        },
+                        "required": [
+                          "source",
+                          "error",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                    "finished": {
+                      "anyOf": [
+                        {
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                          "type": "string",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "id": {
+                      "type": "string",
+                    },
+                    "images": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "h": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                          "name": {
+                            "description": "File name inside the run folder.",
+                            "type": "string",
+                          },
+                          "path": {
+                            "description": "Absolute path on the computer running the engine.",
+                            "type": "string",
+                          },
+                          "resource": {
+                            "description": "MCP resource URI for the PNG.",
+                            "type": "string",
+                          },
+                          "url": {
+                            "description": "REST path to fetch the PNG (add ?w= for a smaller preview).",
+                            "type": "string",
+                          },
+                          "w": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                        },
+                        "required": [
+                          "name",
+                          "path",
+                          "w",
+                          "h",
+                          "url",
+                          "resource",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                    "kind": {
+                      "enum": [
+                        "generate",
+                        "edit",
+                      ],
+                      "type": "string",
+                    },
+                    "progress": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "done": {
+                          "description": "Images finished so far.",
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                        "eta": {
+                          "description": "Engine estimate for the rest of the run, as printed (e.g. 1m20s).",
+                          "type": [
+                            "string",
+                            "null",
+                          ],
+                        },
+                        "phase": {
+                          "enum": [
+                            "queued",
+                            "starting",
+                            "waiting_for_engine",
+                            "loading",
+                            "generating",
+                            "finished",
+                          ],
+                          "type": "string",
+                        },
+                        "step": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "k": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                                "n": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                              },
+                              "required": [
+                                "k",
+                                "n",
+                              ],
+                              "type": "object",
+                            },
+                            {
+                              "type": "null",
+                            },
+                          ],
+                          "description": "Denoising step of the current image, when visible.",
+                        },
+                        "text": {
+                          "description": "The engine's last progress line.",
+                          "type": [
+                            "string",
+                            "null",
+                          ],
+                        },
+                        "total": {
+                          "description": "Images expected.",
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                      },
+                      "required": [
+                        "done",
+                        "total",
+                        "eta",
+                        "phase",
+                        "step",
+                        "text",
+                      ],
+                      "type": "object",
+                    },
+                    "queue_position": {
+                      "anyOf": [
+                        {
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                      "description": "0 = running next; null once started.",
+                    },
+                    "run_dir": {
+                      "type": "string",
+                    },
+                    "run_id": {
+                      "description": "The run folder name under outputs/; use it with get_run and get_image.",
+                      "type": "string",
+                    },
+                    "started": {
+                      "anyOf": [
+                        {
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                          "type": "string",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "state": {
+                      "enum": [
+                        "queued",
+                        "running",
+                        "done",
+                        "failed",
+                        "cancelled",
+                      ],
+                      "type": "string",
+                    },
+                    "timed_out": {
+                      "description": "Set when a wait ended before the job did; the job keeps running.",
+                      "type": "boolean",
+                    },
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "state",
+                    "created",
+                    "started",
+                    "finished",
+                    "run_id",
+                    "run_dir",
+                    "queue_position",
+                    "expected",
+                    "progress",
+                    "images",
+                    "errors",
+                    "failures",
+                    "exit",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "Cancel a queued or running job.",
+        "x-mcp-tool": "cancel_job",
+      },
+      "get": {
+        "operationId": "getJob",
+        "parameters": [
+          {
+            "description": "Job id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+          {
+            "in": "query",
+            "name": "wait",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 120,
+              "minimum": 0,
+              "type": "integer",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "created": {
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                      "type": "string",
+                    },
+                    "errors": {
+                      "items": {
+                        "type": "string",
+                      },
+                      "type": "array",
+                    },
+                    "exit": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "code": {
+                              "anyOf": [
+                                {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                                {
+                                  "type": "null",
+                                },
+                              ],
+                            },
+                            "signal": {
+                              "type": [
+                                "string",
+                                "null",
+                              ],
+                            },
+                          },
+                          "required": [
+                            "code",
+                            "signal",
+                          ],
+                          "type": "object",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "expected": {
+                      "description": "Images this job should produce.",
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer",
+                    },
+                    "failures": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "error": {
+                            "type": "string",
+                          },
+                          "source": {
+                            "type": [
+                              "string",
+                              "null",
+                            ],
+                          },
+                        },
+                        "required": [
+                          "source",
+                          "error",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                    "finished": {
+                      "anyOf": [
+                        {
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                          "type": "string",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "id": {
+                      "type": "string",
+                    },
+                    "images": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "h": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                          "name": {
+                            "description": "File name inside the run folder.",
+                            "type": "string",
+                          },
+                          "path": {
+                            "description": "Absolute path on the computer running the engine.",
+                            "type": "string",
+                          },
+                          "resource": {
+                            "description": "MCP resource URI for the PNG.",
+                            "type": "string",
+                          },
+                          "url": {
+                            "description": "REST path to fetch the PNG (add ?w= for a smaller preview).",
+                            "type": "string",
+                          },
+                          "w": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                        },
+                        "required": [
+                          "name",
+                          "path",
+                          "w",
+                          "h",
+                          "url",
+                          "resource",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                    "kind": {
+                      "enum": [
+                        "generate",
+                        "edit",
+                      ],
+                      "type": "string",
+                    },
+                    "progress": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "done": {
+                          "description": "Images finished so far.",
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                        "eta": {
+                          "description": "Engine estimate for the rest of the run, as printed (e.g. 1m20s).",
+                          "type": [
+                            "string",
+                            "null",
+                          ],
+                        },
+                        "phase": {
+                          "enum": [
+                            "queued",
+                            "starting",
+                            "waiting_for_engine",
+                            "loading",
+                            "generating",
+                            "finished",
+                          ],
+                          "type": "string",
+                        },
+                        "step": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "k": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                                "n": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                },
+                              },
+                              "required": [
+                                "k",
+                                "n",
+                              ],
+                              "type": "object",
+                            },
+                            {
+                              "type": "null",
+                            },
+                          ],
+                          "description": "Denoising step of the current image, when visible.",
+                        },
+                        "text": {
+                          "description": "The engine's last progress line.",
+                          "type": [
+                            "string",
+                            "null",
+                          ],
+                        },
+                        "total": {
+                          "description": "Images expected.",
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                      },
+                      "required": [
+                        "done",
+                        "total",
+                        "eta",
+                        "phase",
+                        "step",
+                        "text",
+                      ],
+                      "type": "object",
+                    },
+                    "queue_position": {
+                      "anyOf": [
+                        {
+                          "maximum": 9007199254740991,
+                          "minimum": -9007199254740991,
+                          "type": "integer",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                      "description": "0 = running next; null once started.",
+                    },
+                    "run_dir": {
+                      "type": "string",
+                    },
+                    "run_id": {
+                      "description": "The run folder name under outputs/; use it with get_run and get_image.",
+                      "type": "string",
+                    },
+                    "started": {
+                      "anyOf": [
+                        {
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                          "type": "string",
+                        },
+                        {
+                          "type": "null",
+                        },
+                      ],
+                    },
+                    "state": {
+                      "enum": [
+                        "queued",
+                        "running",
+                        "done",
+                        "failed",
+                        "cancelled",
+                      ],
+                      "type": "string",
+                    },
+                    "timed_out": {
+                      "description": "Set when a wait ended before the job did; the job keeps running.",
+                      "type": "boolean",
+                    },
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "state",
+                    "created",
+                    "started",
+                    "finished",
+                    "run_id",
+                    "run_dir",
+                    "queue_position",
+                    "expected",
+                    "progress",
+                    "images",
+                    "errors",
+                    "failures",
+                    "exit",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "One job, optionally long-polling for a change.",
+        "x-mcp-tool": "get_job",
+      },
+    },
+    "/v1/jobs/{id}/events": {
+      "get": {
+        "operationId": "jobEvents",
+        "parameters": [
+          {
+            "description": "Job id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string",
+                },
+              },
+            },
+            "description": "text/event-stream.",
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "Server-sent events for a job: snapshot, phase, plan, step, progress, image, skip, error, log, end.",
+      },
+    },
+    "/v1/runs": {
+      "get": {
+        "operationId": "listRuns",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+            },
+          },
+          {
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "description": "Return runs older than this run id.",
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "items": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "created": {
+                            "type": "string",
+                          },
+                          "deleted": {
+                            "description": "Images the desktop app moved to the Trash.",
+                            "items": {
+                              "type": "string",
+                            },
+                            "type": "array",
+                          },
+                          "dir": {
+                            "type": "string",
+                          },
+                          "failures": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "error": {
+                                  "type": "string",
+                                },
+                                "source": {
+                                  "type": [
+                                    "string",
+                                    "null",
+                                  ],
+                                },
+                              },
+                              "required": [
+                                "source",
+                                "error",
+                              ],
+                              "type": "object",
+                            },
+                            "type": "array",
+                          },
+                          "has_meta": {
+                            "description": "False when run.json is missing (a run in progress or an old folder).",
+                            "type": "boolean",
+                          },
+                          "id": {
+                            "type": "string",
+                          },
+                          "images": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "h": {
+                                  "anyOf": [
+                                    {
+                                      "maximum": 9007199254740991,
+                                      "minimum": -9007199254740991,
+                                      "type": "integer",
+                                    },
+                                    {
+                                      "type": "null",
+                                    },
+                                  ],
+                                },
+                                "name": {
+                                  "type": "string",
+                                },
+                                "path": {
+                                  "type": "string",
+                                },
+                                "resource": {
+                                  "type": "string",
+                                },
+                                "seconds": {
+                                  "type": [
+                                    "number",
+                                    "null",
+                                  ],
+                                },
+                                "seed": {
+                                  "anyOf": [
+                                    {
+                                      "maximum": 9007199254740991,
+                                      "minimum": -9007199254740991,
+                                      "type": "integer",
+                                    },
+                                    {
+                                      "type": "null",
+                                    },
+                                  ],
+                                },
+                                "source": {
+                                  "description": "For edits, the image that was edited.",
+                                  "type": [
+                                    "string",
+                                    "null",
+                                  ],
+                                },
+                                "url": {
+                                  "type": "string",
+                                },
+                                "w": {
+                                  "anyOf": [
+                                    {
+                                      "maximum": 9007199254740991,
+                                      "minimum": -9007199254740991,
+                                      "type": "integer",
+                                    },
+                                    {
+                                      "type": "null",
+                                    },
+                                  ],
+                                },
+                              },
+                              "required": [
+                                "name",
+                                "path",
+                                "w",
+                                "h",
+                                "seed",
+                                "source",
+                                "seconds",
+                                "url",
+                                "resource",
+                              ],
+                              "type": "object",
+                            },
+                            "type": "array",
+                          },
+                          "kind": {
+                            "enum": [
+                              "generate",
+                              "edit",
+                            ],
+                            "type": "string",
+                          },
+                          "prompt": {
+                            "type": "string",
+                          },
+                          "reference_images": {
+                            "items": {
+                              "type": "string",
+                            },
+                            "type": "array",
+                          },
+                          "seeds": {
+                            "items": {
+                              "maximum": 9007199254740991,
+                              "minimum": -9007199254740991,
+                              "type": "integer",
+                            },
+                            "type": "array",
+                          },
+                          "settings": {
+                            "additionalProperties": {},
+                            "propertyNames": {
+                              "type": "string",
+                            },
+                            "type": "object",
+                          },
+                          "sources": {
+                            "items": {
+                              "type": "string",
+                            },
+                            "type": "array",
+                          },
+                          "timings": {
+                            "additionalProperties": {},
+                            "propertyNames": {
+                              "type": "string",
+                            },
+                            "type": "object",
+                          },
+                        },
+                        "required": [
+                          "id",
+                          "dir",
+                          "created",
+                          "kind",
+                          "prompt",
+                          "settings",
+                          "seeds",
+                          "sources",
+                          "reference_images",
+                          "images",
+                          "failures",
+                          "timings",
+                          "deleted",
+                          "has_meta",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                    "next": {
+                      "type": [
+                        "string",
+                        "null",
+                      ],
+                    },
+                  },
+                  "required": [
+                    "items",
+                    "next",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "Runs in outputs/, newest first.",
+        "x-mcp-tool": "list_runs",
+      },
+    },
+    "/v1/runs/{id}": {
+      "get": {
+        "operationId": "getRun",
+        "parameters": [
+          {
+            "description": "Run id (folder name).",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "created": {
+                      "type": "string",
+                    },
+                    "deleted": {
+                      "description": "Images the desktop app moved to the Trash.",
+                      "items": {
+                        "type": "string",
+                      },
+                      "type": "array",
+                    },
+                    "dir": {
+                      "type": "string",
+                    },
+                    "failures": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "error": {
+                            "type": "string",
+                          },
+                          "source": {
+                            "type": [
+                              "string",
+                              "null",
+                            ],
+                          },
+                        },
+                        "required": [
+                          "source",
+                          "error",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                    "has_meta": {
+                      "description": "False when run.json is missing (a run in progress or an old folder).",
+                      "type": "boolean",
+                    },
+                    "id": {
+                      "type": "string",
+                    },
+                    "images": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "h": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                          "name": {
+                            "type": "string",
+                          },
+                          "path": {
+                            "type": "string",
+                          },
+                          "resource": {
+                            "type": "string",
+                          },
+                          "seconds": {
+                            "type": [
+                              "number",
+                              "null",
+                            ],
+                          },
+                          "seed": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                          "source": {
+                            "description": "For edits, the image that was edited.",
+                            "type": [
+                              "string",
+                              "null",
+                            ],
+                          },
+                          "url": {
+                            "type": "string",
+                          },
+                          "w": {
+                            "anyOf": [
+                              {
+                                "maximum": 9007199254740991,
+                                "minimum": -9007199254740991,
+                                "type": "integer",
+                              },
+                              {
+                                "type": "null",
+                              },
+                            ],
+                          },
+                        },
+                        "required": [
+                          "name",
+                          "path",
+                          "w",
+                          "h",
+                          "seed",
+                          "source",
+                          "seconds",
+                          "url",
+                          "resource",
+                        ],
+                        "type": "object",
+                      },
+                      "type": "array",
+                    },
+                    "kind": {
+                      "enum": [
+                        "generate",
+                        "edit",
+                      ],
+                      "type": "string",
+                    },
+                    "prompt": {
+                      "type": "string",
+                    },
+                    "reference_images": {
+                      "items": {
+                        "type": "string",
+                      },
+                      "type": "array",
+                    },
+                    "seeds": {
+                      "items": {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer",
+                      },
+                      "type": "array",
+                    },
+                    "settings": {
+                      "additionalProperties": {},
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                    "sources": {
+                      "items": {
+                        "type": "string",
+                      },
+                      "type": "array",
+                    },
+                    "timings": {
+                      "additionalProperties": {},
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "id",
+                    "dir",
+                    "created",
+                    "kind",
+                    "prompt",
+                    "settings",
+                    "seeds",
+                    "sources",
+                    "reference_images",
+                    "images",
+                    "failures",
+                    "timings",
+                    "deleted",
+                    "has_meta",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "One run with its images.",
+        "x-mcp-tool": "get_run",
+      },
+    },
+    "/v1/runs/{id}/images/{file}": {
+      "get": {
+        "operationId": "getImage",
+        "parameters": [
+          {
+            "description": "Run id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+          {
+            "description": "Image file name.",
+            "in": "path",
+            "name": "file",
+            "required": true,
+            "schema": {
+              "type": "string",
+            },
+          },
+          {
+            "in": "query",
+            "name": "w",
+            "required": false,
+            "schema": {
+              "description": "Longest side of a downscaled copy.",
+              "maximum": 2048,
+              "minimum": 64,
+              "type": "integer",
+            },
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "description": "Defaults to png for the original, jpeg when w is set.",
+              "enum": [
+                "jpeg",
+                "png",
+              ],
+              "type": "string",
+            },
+          },
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string",
+                },
+              },
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string",
+                },
+              },
+            },
+            "description": "Image bytes.",
+          },
+          "304": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string",
+                },
+              },
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string",
+                },
+              },
+            },
+            "description": "Image bytes.",
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "type": "string",
+                      },
+                      "propertyNames": {
+                        "type": "string",
+                      },
+                      "type": "object",
+                    },
+                  },
+                  "required": [
+                    "error",
+                  ],
+                  "type": "object",
+                },
+              },
+            },
+            "description": "JSON.",
+          },
+        },
+        "summary": "An output image, or a downscaled copy with ?w=.",
+        "x-mcp-tool": "get_image",
+      },
+    },
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4848",
+    },
+  ],
+  "x-mcp": {
+    "endpoint": "http://127.0.0.1:4848/mcp",
+    "toolOperations": {
+      "cancel_job": [
+        "cancelJob",
+      ],
+      "edit_image": [
+        "edit",
+        "getJob",
+      ],
+      "engine_load": [
+        "engineLoad",
+      ],
+      "engine_status": [
+        "engineStatus",
+      ],
+      "engine_unload": [
+        "engineUnload",
+      ],
+      "generate_image": [
+        "generate",
+        "getJob",
+      ],
+      "get_image": [
+        "getImage",
+      ],
+      "get_job": [
+        "getJob",
+        "listJobs",
+      ],
+      "get_run": [
+        "getRun",
+      ],
+      "list_runs": [
+        "listRuns",
+      ],
+    },
+    "tools": [
+      "generate_image",
+      "edit_image",
+      "get_job",
+      "cancel_job",
+      "list_runs",
+      "get_run",
+      "get_image",
+      "engine_status",
+      "engine_load",
+      "engine_unload",
+    ],
+  },
+}
+`;

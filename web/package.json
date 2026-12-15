@@ -1,0 +1,26 @@
+{
+  "name": "@abliterato/web",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "build": "bun build.ts",
+    "dev": "bun --hot src/index.ts",
+    "start": "bun preview.ts"
+  },
+  "dependencies": {
+    "better-auth": "1.7.30",
+    "pg": "8.23.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "bun-plugin-tailwind": "^0.1.2",
+    "marked": "^18.1.3",
+    "tailwindcss": "^4.1.0"
+  }
+}

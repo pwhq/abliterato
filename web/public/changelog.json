@@ -1,0 +1,16 @@
+[
+  {
+    "version": "2.0.0",
+    "date": "2026-12-10",
+    "changes": [
+      "Maintenance update."
+    ]
+  },
+  {
+    "version": "1.0.1",
+    "date": "2026-11-05",
+    "changes": [
+      "The local image server returns the original image when thumbnail conversion is unavailable."
+    ]
+  }
+]

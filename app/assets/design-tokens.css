@@ -1,0 +1,34 @@
+/* Shared by the packaged renderer, the landing page and the local server index. */
+:root {
+  --ui-canvas: light-dark(#f5f5f2, #171819);
+  --ui-surface: light-dark(#fdfdfb, #202123);
+  --ui-bar: light-dark(#eeefeb, #292b2c);
+  --ui-ink: light-dark(#20211f, #f4f4f0);
+  --ui-muted: light-dark(#595c56, #b8bab4);
+  --ui-line: light-dark(#d6d8d0, #414342);
+  --ui-line-strong: light-dark(#a3a69d, #70736e);
+  --ui-action-hover: light-dark(#3c4039, #d7dad3);
+  --ui-accent: light-dark(#6e369e, #b17cde);
+  --ui-selected: light-dark(#eee6f5, #302439);
+  --ui-highlight: light-dark(#dcc4ef, #593b70);
+  accent-color: var(--ui-accent);
+
+  --ui-serif: "Cardo", Georgia, serif;
+  --ui-sans: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --ui-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ui-meta: 0.8125rem;
+  --ui-semibold: 600;
+  --ui-control: 2rem;
+  --ui-radius: 2px;
+  --ui-speed: 120ms;
+}
+
+/* Set native emphasis explicitly, including headings and table headers in rendered Markdown. */
+:where(b, strong, th, h1, h2, h3, h4, h5, h6, dt, optgroup) {
+  font-weight: var(--ui-semibold);
+}
+
+::selection {
+  background-color: var(--ui-highlight);
+  color: var(--ui-ink);
+}

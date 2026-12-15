@@ -1,0 +1,226 @@
+/* The mascot. brand/mascot.ts draws the figure and sets each joint's pivot; this file only moves the joints.
+   Lengths are the figure's own units (it stands about 228 tall), so motion scales with the size it is shown at.
+   A small figure moves further in those units (--m-amp) and squashes more (--m-sq), or its motion would vanish. */
+.mascot-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.mascot { display: inline-flex; flex: none; line-height: 0; user-select: none; --m-amp: 1; --m-sq: 1; }
+.mascot[data-detail="small"] { --m-amp: 1.8; --m-sq: 1.4; }
+.mascot[data-detail="tiny"] { --m-amp: 2.6; --m-sq: 1.8; }
+.mascot-svg { display: block; width: auto; height: var(--mascot-size, 32px); overflow: visible; }
+.m-arc, .m-voice { opacity: 0; }
+
+/* ---------- poses: what each mood looks like standing still (also the reduced-motion view) */
+.mascot[data-state="thinking"] .m-face { transform: translate(-3.2px, -4.6px); }
+.mascot[data-state="listening"] .m-face { transform: translate(1px, 4.4px); }
+.mascot[data-state="listening"] .m-figure { transform: rotate(1.5deg); }
+.mascot[data-state="working"] .m-figure { transform: translateY(calc(-1px * var(--m-amp))) rotate(calc(1deg * var(--m-amp))); }
+.mascot[data-state="working"] .m-crown { transform: skewX(calc(2.5deg * var(--m-amp))); }
+.mascot[data-state="drawing"] .m-face { transform: translate(2px, 3.8px); }
+.mascot[data-state="drawing"] .m-hand { transform: rotate(-8deg); }
+.mascot[data-state="waiting"] .m-figure { transform: translate(-0.5px, -1px) rotate(calc(-4deg * var(--m-sq))); }
+.mascot[data-state="sleeping"] .m-figure { transform: rotate(calc(1.5deg * var(--m-sq))); }
+.mascot[data-state="sleeping"] .m-crown { transform: skewX(calc(5deg * var(--m-sq))) scaleY(0.97); }
+.mascot[data-state="sleeping"] .m-eye { transform: scaleY(0.12); }
+.mascot[data-state="sad"] .m-figure { transform: rotate(calc(2deg * var(--m-sq))) scale(calc(1 + 0.02 * var(--m-sq)), calc(1 - 0.035 * var(--m-sq))); }
+.mascot[data-state="sad"] .m-crown { transform: skewX(calc(8deg * var(--m-sq))) scaleY(0.95); }
+.mascot[data-state="sad"] .m-face { transform: translate(0.8px, 4px); }
+.mascot[data-state="sad"] .m-mouth { transform: scaleY(-1); }
+
+/* ---------- motion. Loops start from one shared clock (--m-sync), so a rebuilt figure keeps its place in the loop. */
+@media (prefers-reduced-motion: no-preference) {
+  .mascot:is([data-state="idle"], [data-state="listening"], [data-state="thinking"], [data-state="talking"], [data-state="drawing"]) .m-eye { animation: m-blink 6.2s linear var(--m-sync, 0s) infinite; }
+  .mascot[data-state="idle"] .m-figure { animation: m-breathe 4.4s ease-in-out var(--m-sync, 0s) infinite; }
+
+  /* hello: a hop, a wave with smiling eyes, then settle into breathing */
+  .mascot[data-state="greet"] .m-figure { animation: m-hop 640ms both, m-breathe 4.4s ease-in-out 2s infinite; }
+  .mascot[data-state="greet"] .m-crown { animation: m-flop 900ms both; }
+  .mascot[data-state="greet"] .m-hand { animation: m-wave 1.3s ease-in-out 380ms both; }
+  .mascot[data-state="greet"] .m-dot { animation: m-hide 1.75s step-end both; }
+  .mascot[data-state="greet"] .m-arc { animation: m-show 1.75s step-end both; }
+  .mascot[data-state="greet"] .m-eye { animation: m-blink 6.2s linear 2.4s infinite; }
+
+  /* thinking: eyes on the ceiling, a slow sway, a finger tapping the cheek */
+  .mascot[data-state="thinking"] .m-figure { animation: m-sway 3.2s ease-in-out var(--m-sync, 0s) infinite; }
+  .mascot[data-state="thinking"] .m-crown { animation: m-lag 3.2s ease-in-out calc(var(--m-sync, 0s) - 2.8s) infinite; }
+  .mascot[data-state="thinking"] .m-face { animation: m-ponder 6.4s ease-in-out var(--m-sync, 0s) infinite; }
+  .mascot[data-state="thinking"] .m-hand { animation: m-tap 3.2s ease-in-out var(--m-sync, 0s) infinite; }
+
+  /* talking: a light bounce. The mouth itself opens as words arrive (see speak() in mascot.js). */
+  .mascot[data-state="talking"] .m-figure { animation: m-chat 760ms ease-in-out var(--m-sync, 0s) infinite; }
+  .mascot[data-state="talking"] .m-crown { animation: m-lag 1.52s ease-in-out var(--m-sync, 0s) infinite; }
+
+  /* working: bob, with the loop following a beat behind */
+  .mascot[data-state="working"] .m-figure { animation: m-work 1.92s ease-in-out var(--m-sync, 0s) infinite; }
+  .mascot[data-state="working"] .m-crown { animation: m-follow 1.92s ease-in-out var(--m-sync, 0s) infinite; }
+  .mascot[data-state="working"] .m-eye { animation: m-wink 3.84s linear var(--m-sync, 0s) infinite; }
+
+  /* drawing: eyes on the page, the hand sketching in short bursts */
+  .mascot[data-state="drawing"] .m-figure { animation: m-breathe 3s ease-in-out var(--m-sync, 0s) infinite; }
+  .mascot[data-state="drawing"] .m-hand { animation: m-sketch 1.9s ease-in-out var(--m-sync, 0s) infinite; }
+
+  /* waiting for approval: lean in and hold still while the keyhole asks for a key */
+  .mascot[data-state="waiting"] .m-figure { animation: m-notice 640ms cubic-bezier(0.22, 0.75, 0.22, 1) both; }
+  .mascot[data-state="waiting"] .m-eye { animation: m-glance 620ms ease-in-out both, m-blink 6.2s linear 3s infinite; }
+  .mascot[data-state="waiting"] .m-key { animation: m-pulse 2.4s ease-in-out 700ms infinite; }
+
+  /* paused: asleep on its feet */
+  .mascot[data-state="sleeping"] .m-figure { animation: m-doze 4.2s ease-in-out var(--m-sync, 0s) infinite; }
+  .mascot[data-state="sleeping"] .m-crown { animation: m-droop 4.2s ease-in-out var(--m-sync, 0s) infinite; }
+
+  /* done: one happy hop */
+  .mascot[data-state="happy"] .m-figure { animation: m-hop 640ms both; }
+  .mascot[data-state="happy"] .m-crown { animation: m-flop 900ms both; }
+  .mascot[data-state="happy"] .m-hand { animation: m-cheer 700ms ease-in-out 120ms both; }
+  .mascot[data-state="happy"] .m-dot { animation: m-hide 1.1s step-end both; }
+  .mascot[data-state="happy"] .m-arc { animation: m-show 1.1s step-end both; }
+
+  /* something failed: sink once and stay small */
+  .mascot[data-state="sad"] .m-figure { animation: m-sink 700ms ease-out both; }
+  .mascot[data-state="sad"] .m-crown { animation: m-wilt 900ms ease-in-out both; }
+  .mascot[data-state="sad"] .m-face { animation: m-downcast 700ms ease-out both; }
+  .mascot[data-state="sad"] .m-mouth { animation: m-frown 260ms ease-in-out 200ms both; }
+
+  /* a figure that records something already over keeps the pose and skips the entrance */
+  .mascot[data-settled] * { animation: none !important; }
+}
+
+@keyframes m-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(calc(1 - 0.01 * var(--m-sq)), calc(1 + 0.014 * var(--m-sq))); }
+}
+@keyframes m-blink {
+  0%, 28%, 31%, 34.5%, 37.5%, 78%, 81%, 100% { transform: scaleY(1); }
+  29.2%, 29.8%, 35.7%, 36.3%, 79.2%, 79.8% { transform: scaleY(0.1); }
+}
+@keyframes m-wink {
+  0%, 78%, 83%, 100% { transform: scaleY(1); }
+  80%, 80.8% { transform: scaleY(0.12); }
+}
+@keyframes m-hop {
+  0% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
+  16% { transform: translateY(0) scale(calc(1 + 0.045 * var(--m-sq)), calc(1 - 0.06 * var(--m-sq))); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  42% { transform: translateY(calc(-16px * var(--m-amp))) scale(calc(1 - 0.035 * var(--m-sq)), calc(1 + 0.045 * var(--m-sq))); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  64% { transform: translateY(0) scale(calc(1 + 0.05 * var(--m-sq)), calc(1 - 0.065 * var(--m-sq))); animation-timing-function: ease-out; }
+  82% { transform: translateY(calc(-1.5px * var(--m-amp))) scale(0.99, 1.015); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes m-flop {
+  0%, 100% { transform: skewX(0deg) scaleY(1); }
+  12% { transform: skewX(0deg) scaleY(0.94); }
+  30% { transform: skewX(calc(-3deg * var(--m-sq))) scaleY(1.07); }
+  46% { transform: skewX(calc(4.5deg * var(--m-sq))) scaleY(0.93); }
+  62% { transform: skewX(calc(-3deg * var(--m-sq))) scaleY(1.04); }
+  78% { transform: skewX(1.5deg) scaleY(0.98); }
+  90% { transform: skewX(-0.5deg) scaleY(1.01); }
+}
+@keyframes m-wave {
+  0%, 100% { transform: rotate(0deg); }
+  14% { transform: rotate(-22deg); }
+  30% { transform: rotate(5deg); }
+  46% { transform: rotate(-20deg); }
+  62% { transform: rotate(5deg); }
+  78% { transform: rotate(-14deg); }
+}
+@keyframes m-cheer {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(-18deg); }
+  70% { transform: rotate(4deg); }
+}
+@keyframes m-hide {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes m-show {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes m-sway {
+  0%, 100% { transform: rotate(calc(-1.6deg * var(--m-amp))); }
+  50% { transform: rotate(calc(1.6deg * var(--m-amp))); }
+}
+@keyframes m-lag {
+  0%, 100% { transform: skewX(calc(2.4deg * var(--m-amp))); }
+  50% { transform: skewX(calc(-2.4deg * var(--m-amp))); }
+}
+@keyframes m-ponder {
+  0%, 40%, 100% { transform: translate(-3.2px, -4.6px); }
+  50%, 90% { transform: translate(3.4px, -4.2px); }
+}
+@keyframes m-tap {
+  0%, 52%, 68%, 84%, 100% { transform: rotate(0deg); }
+  60%, 76% { transform: rotate(8deg); }
+}
+@keyframes m-chat {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(calc(-3.2px * var(--m-amp))) scale(calc(1 - 0.006 * var(--m-sq)), calc(1 + 0.01 * var(--m-sq))); }
+}
+@keyframes m-work {
+  0%, 92%, 100% { transform: translate(0, 0) rotate(0deg) scale(1, 1); }
+  16% { transform: translate(0, calc(0.5px * var(--m-amp))) rotate(calc(-1deg * var(--m-amp))) scale(calc(1 + 0.025 * var(--m-sq)), calc(1 - 0.027 * var(--m-sq))); }
+  43% { transform: translate(1px, calc(-5.5px * var(--m-amp))) rotate(calc(1.5deg * var(--m-amp))) scale(calc(1 - 0.013 * var(--m-sq)), calc(1 + 0.018 * var(--m-sq))); }
+  57% { transform: translate(1px, calc(-5px * var(--m-amp))) rotate(calc(1.3deg * var(--m-amp))) scale(calc(1 - 0.005 * var(--m-sq)), calc(1 + 0.007 * var(--m-sq))); }
+  77% { transform: translate(0, calc(0.5px * var(--m-amp))) rotate(calc(-0.4deg * var(--m-amp))) scale(calc(1 + 0.017 * var(--m-sq)), calc(1 - 0.019 * var(--m-sq))); }
+}
+@keyframes m-follow {
+  0%, 13%, 100% { transform: skewX(0deg) scaleY(1); }
+  34% { transform: skewX(calc(5.5deg * var(--m-amp))) scaleY(0.972); }
+  56% { transform: skewX(calc(-4deg * var(--m-amp))) scaleY(1.023); }
+  79% { transform: skewX(calc(2deg * var(--m-amp))) scaleY(0.979); }
+  93% { transform: skewX(-0.5deg) scaleY(1.004); }
+}
+@keyframes m-sketch {
+  0%, 46%, 100% { transform: rotate(-8deg); }
+  7%, 21% { transform: rotate(-17deg); }
+  14%, 28% { transform: rotate(-4deg); }
+  35% { transform: rotate(-14deg); }
+}
+@keyframes m-notice {
+  from { transform: translate(0, 0) rotate(0deg); }
+  75% { transform: translate(-0.5px, -1px) rotate(calc(-4.25deg * var(--m-sq))); }
+  to { transform: translate(-0.5px, -1px) rotate(calc(-4deg * var(--m-sq))); }
+}
+@keyframes m-glance {
+  0%, 22%, 48%, 100% { transform: scaleY(1); }
+  34%, 36% { transform: scaleY(0.12); }
+}
+@keyframes m-pulse {
+  0%, 50%, 100% { transform: scale(1); }
+  20% { transform: scale(1.7); }
+}
+@keyframes m-doze {
+  0%, 100% { transform: rotate(calc(1.5deg * var(--m-sq))) scale(1, 1); }
+  50% { transform: rotate(calc(1.5deg * var(--m-sq))) scale(calc(1 + 0.018 * var(--m-sq)), calc(1 - 0.022 * var(--m-sq))); }
+}
+@keyframes m-droop {
+  0%, 100% { transform: skewX(calc(5deg * var(--m-sq))) scaleY(0.97); }
+  50% { transform: skewX(calc(6.5deg * var(--m-sq))) scaleY(0.955); }
+}
+@keyframes m-sink {
+  from { transform: rotate(0deg) scale(1, 1); }
+  to { transform: rotate(calc(2deg * var(--m-sq))) scale(calc(1 + 0.02 * var(--m-sq)), calc(1 - 0.035 * var(--m-sq))); }
+}
+@keyframes m-wilt {
+  from { transform: skewX(0deg) scaleY(1); }
+  60% { transform: skewX(calc(10deg * var(--m-sq))) scaleY(0.94); }
+  to { transform: skewX(calc(8deg * var(--m-sq))) scaleY(0.95); }
+}
+@keyframes m-downcast {
+  from { transform: translate(0, 0); }
+  to { transform: translate(0.8px, 4px); }
+}
+@keyframes m-frown {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-1); }
+}
+
+/* ---------- the three dots beside a figure that has not said anything yet */
+.typing-dots { display: inline-flex; align-items: center; gap: 3px; height: 12px; color: var(--ui-muted); }
+.typing-dots i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+@media (prefers-reduced-motion: no-preference) {
+  .typing-dots i { animation: m-dot 1.2s ease-in-out infinite; }
+  .typing-dots i:nth-child(2) { animation-delay: 150ms; }
+  .typing-dots i:nth-child(3) { animation-delay: 300ms; }
+}
+@keyframes m-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}

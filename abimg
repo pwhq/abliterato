@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# abimg: offline image generation on Apple silicon and Linux x64 (Windows uses abimg.cmd).
+# Qwen-Image-2.1 + Heretic-abliterated text encoder (mflux/MLX). Default: 4-step Lightning v2-RL.
+# Inference never touches the network: offline env vars here + an in-process socket guard (lib/offline.py).
+#
+# ROOT       = this checkout (code: lib/, app/).
+# ABIMG_HOME = runtime data (.venv, models/, loras/, outputs/, socket, logs). Defaults to ROOT, so a dev checkout
+#              keeps working unchanged; the desktop app sets it to ~/Library/Application Support/Abliterato.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+AB_HOME="${ABIMG_HOME:-$ROOT}"
+export ABIMG_HOME="$AB_HOME"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 \
+       HF_HUB_DISABLE_IMPLICIT_TOKEN=1 DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 \
+       TORCH_CPP_LOG_LEVEL=ERROR PYTHONWARNINGS=ignore PYTHONDONTWRITEBYTECODE=1
+case "$(uname -s)/$(uname -m)" in
+  Darwin/arm64|Linux/x86_64) ;;
+  Darwin/*) echo 'error: Abliterato requires Apple silicon on macOS.' >&2; exit 1 ;;
+  *) echo 'error: unsupported engine platform.' >&2; exit 1 ;;
+esac
+if [[ "${1:-}" == "gui" ]]; then  # Abliterato desktop app: packaged build if present, else the dev app
+  APPB="$ROOT/app/dist/Abliterato.app"
+  if [[ "$(uname -s)" == Darwin && -x "$APPB/Contents/MacOS/Abliterato" ]]; then set -- "$APPB/Contents/MacOS/Abliterato"
+  elif [[ "$(uname -s)" == Linux && -x "$ROOT/app/dist/Abliterato-linux-x64/Abliterato" ]]; then set -- "$ROOT/app/dist/Abliterato-linux-x64/Abliterato"
+  elif [[ -x "$ROOT/app/node_modules/.bin/electron" ]]; then set -- "$ROOT/app/node_modules/.bin/electron" "$ROOT/app"
+  elif [[ -x "$ROOT/node_modules/.bin/electron" ]]; then set -- "$ROOT/node_modules/.bin/electron" "$ROOT/app"
+  else echo "error: app not installed; run: bun install" >&2; exit 1; fi
+  ABIMG_ROOT="$ROOT" ABIMG_HOME="$AB_HOME" nohup "$@" >/dev/null 2>&1 & disown
+  echo "Abliterato started (pid $!)"; exit 0
+fi
+if [[ "$(uname -s)" == Linux ]]; then
+  portable="$ROOT/app/vendor/portable/linux-x64/abimg"
+  [[ -x "$portable" ]] || { echo "error: portable engine missing at $portable; build it with app/scripts/build-portable.py (see docs/release.md)" >&2; exit 1; }
+  exec "$portable" "$@"
+fi
+PY="$AB_HOME/.venv/bin/python"
+if [[ "$ROOT" == */Contents/Resources/engine ]]; then PY="$ROOT/../runtime/python/bin/python3.13"; fi
+[[ -x "$PY" ]] || { echo "error: runtime missing at $AB_HOME/.venv; run ./setup.sh (dev) or open Abliterato and finish Setup" >&2; exit 1; }
+exec "$PY" -B -E -s "$ROOT/lib/abimg_cli.py" "$@" 2> >(grep --line-buffered -v "Redirects are currently not supported" >&2)

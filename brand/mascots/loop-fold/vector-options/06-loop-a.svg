@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="monogram-title monogram-desc">
+  <title id="monogram-title">Abliterato: Loop A</title>
+  <desc id="monogram-desc">A custom rounded capital A. Its upper opening recalls the mascot’s arch and the crossbar carries the small indigo keyhole.</desc>
+  <defs>
+    <path id="monogram-shape" fill-rule="evenodd" clip-rule="evenodd" d="
+      M25 211 L86 58 C94 36 105 22 124 21 C145 19 158 32 166 52 L230 211
+      C233 219 228 225 219 225 H186 Q175 225 171 215 L159 184 Q158 181 154 181
+      H99 Q95 181 94 185 L82 215 Q79 225 68 225 H35 C26 225 22 219 25 211 Z
+      M109 130 H145 Q151 130 150 123.5 L145.5 96 C144 84.5 137 77 126.5 80
+      C116 83 111 95 108.5 111 L105.5 125 Q104.5 130 109 130 Z"/>
+    <clipPath id="monogram-cut"><use href="#monogram-shape" clip-rule="evenodd"/></clipPath>
+  </defs>
+  <use href="#monogram-shape" fill="#FAF8F2"/>
+  <g clip-path="url(#monogram-cut)">
+    <path fill="#8DB9E7" d="M126 20 C146 21 158 33 167 52 L233 214 L226 228 H185 Q178 228 173 219 L169 209 L213 210 L154 59 C147 40 137 27 126 20 Z"/>
+    <path fill="#8DB9E7" d="M99 130 L103.5 106 C107.5 88.5 113.5 76.5 126.5 73.7 C138 71.5 147 79.5 150.2 91.8 L152.2 102 C148 90.8 142 83.2 132.9 83.7 C119.2 84.3 114.6 98.2 112.4 112.6 L109.4 131 Z"/>
+    <path fill="#E9A5BE" d="M23 212 L62 212 Q69 212 72 204 L86 171 Q88 165 96 165 H151 Q159 165 162 173 L171 195 L157 181 H97 L81 221 L73 228 H21 Z"/>
+  </g>
+  <use href="#monogram-shape" fill="none" stroke="#2E2767" stroke-width="3.7" stroke-linejoin="round"/>
+  <path fill="#2E2767" transform="translate(116 153) rotate(4)" d="M-2 .4 a4.5 4.5 0 1 1 4 0 l1.4 6.4 h-6.8 Z"/>
+</svg>

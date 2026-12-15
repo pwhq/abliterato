@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Abliterato social card</title>
+    <style>
+      /* One card per page, in the site's own terms: the ruled shell, graph paper, a gray strip and the mascot. */
+      @font-face {
+        font-family: "Cardo";
+        src: url("{{FONT_URL}}") format("woff2");
+        font-weight: 400;
+      }
+      :root {
+        --canvas: #f5f5f2;
+        --surface: #fdfdfb;
+        --bar: #eeefeb;
+        --ink: #20211f;
+        --muted: #595c56;
+        --line: #d6d8d0;
+        --line-strong: #a3a69d;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+      }
+      .shell {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 1088px;
+        height: 630px;
+        margin: 0 auto;
+        border-inline: 1px solid var(--line);
+        background-color: var(--surface);
+        background-image:
+          linear-gradient(to right, rgb(214 216 208 / 28%) 1px, transparent 1px),
+          linear-gradient(rgb(214 216 208 / 28%) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      header,
+      footer {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex: none;
+        padding: 0 48px;
+        font: 22px/1 var(--mono);
+      }
+      header {
+        justify-content: space-between;
+        height: 96px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--muted);
+      }
+      .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--ink);
+        font: 400 44px/1 "Cardo", serif;
+        letter-spacing: -0.01em;
+      }
+      .wordmark img {
+        height: 60px;
+      }
+      .wordmark span {
+        transform: translateY(0.1em);
+      }
+      /* Registration marks where a rule meets the page rails. */
+      header::before,
+      header::after,
+      footer::before,
+      footer::after {
+        content: "";
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        transform: rotate(45deg);
+      }
+      header::before,
+      header::after {
+        bottom: -5px;
+      }
+      footer::before,
+      footer::after {
+        top: -5px;
+      }
+      header::before,
+      footer::before {
+        left: -5px;
+      }
+      header::after,
+      footer::after {
+        right: -5px;
+      }
+      main {
+        position: relative;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 0;
+        padding: 0 48px;
+      }
+      h1 {
+        max-width: 700px;
+        font: 400 {{HEADLINE_SIZE}}px/0.98 "Cardo", serif;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      p {
+        max-width: 660px;
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 26px;
+        line-height: 1.36;
+        text-wrap: pretty;
+      }
+      .mascot {
+        position: absolute;
+        right: 84px;
+        bottom: -6px;
+        height: 330px;
+      }
+      footer {
+        height: 84px;
+        border-top: 1px solid var(--line);
+        background: var(--bar);
+        color: var(--ink);
+      }
+      footer span + span {
+        margin-left: 22px;
+        padding-left: 22px;
+        border-left: 1px solid var(--line-strong);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="wordmark"><img src="{{MARK_SVG}}" alt="" /><span>Abliterato</span></div>
+        <div>{{ADDRESS}}</div>
+      </header>
+      <main>
+        <h1>{{HEADLINE}}</h1>
+        <p>{{DESCRIPTION}}</p>
+        <img class="mascot" src="{{MASCOT_SVG}}" alt="" />
+      </main>
+      <footer>
+        {{FACTS}}
+      </footer>
+    </div>
+  </body>
+</html>

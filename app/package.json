@@ -1,0 +1,29 @@
+{
+  "name": "abliterato-desktop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Local and Unrestricted Personal Agents",
+  "license": "GPL-3.0-only",
+  "author": {
+    "name": "Paraworks LLC",
+    "email": "support@paraworks.co",
+    "url": "https://paraworks.co"
+  },
+  "main": "src/main.js",
+  "scripts": {
+    "build:workspace": "python3 scripts/build-workspace.py",
+    "dmg": "bash scripts/dmg.sh",
+    "fetch:runtime": "bun scripts/fetch-runtime.ts",
+    "fetch:uv": "bun scripts/fetch-uv.ts",
+    "package": "bun scripts/package.ts",
+    "start": "electron .",
+    "test": "ELECTRON_RUN_AS_NODE=1 electron --test 'test/*.test.js'",
+    "test:e2e": "ELECTRON_RUN_AS_NODE=1 electron --test test/e2e/desktop.e2e.js",
+    "verify:packaged": "python3 test/verify_packaged.py"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "45.2.3"
+  },
+  "productName": "Abliterato"
+}

@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.electron-cache/
+.userdata/
+dist/
+shots/
+test-fixtures/
+npm-install.log

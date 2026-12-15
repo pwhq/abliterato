@@ -1,0 +1,9 @@
+[install]
+# Electron's packager prunes dependencies from a flat tree.
+linker = "hoisted"
+
+[serve.static]
+# Same CSS plugin as the production build (web/build.ts).
+plugins = ["bun-plugin-tailwind"]
+# PUBLIC_* variables are inlined into browser code, as build.ts does.
+env = "PUBLIC_*"

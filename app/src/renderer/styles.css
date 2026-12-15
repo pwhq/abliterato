@@ -1,0 +1,131 @@
+@font-face { font-family: "Cardo"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/cardo.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cardo"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/cardo-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cardo"; font-style: italic; font-weight: 400; font-display: block; src: url("assets/fonts/cardo-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cardo"; font-style: italic; font-weight: 400; font-display: block; src: url("assets/fonts/cardo-italic-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* Workspace roles map to the same local tokens as the website and server. */
+:root {
+  color-scheme: light dark;
+  --font: var(--ui-sans);
+  --serif: var(--ui-serif);
+  --mono: var(--ui-mono);
+
+  --accent: var(--ui-accent);
+  --label: var(--ui-ink);
+  --label-2: var(--ui-muted);
+  --label-3: var(--ui-muted);
+  --hairline: var(--ui-line);
+  --hairline-strong: var(--ui-line-strong);
+  --fill: var(--ui-bar);
+  --fill-hover: color-mix(in srgb, var(--ui-ink) 10%, var(--ui-bar));
+  --control: var(--ui-surface);
+  --sidebar-tint: var(--ui-canvas);
+  --main-bg: var(--ui-surface);
+  --bar-bg: var(--ui-bar);
+  --danger: light-dark(#d70015, #ff6961);
+  --ok: light-dark(#248a3d, #30d158);
+
+  /* Components follow shadcn/ui's recipes. These are its token names, mapped onto the shared palette. */
+  --background: var(--ui-surface); --foreground: var(--ui-ink);
+  --card: var(--ui-surface); --popover: var(--ui-surface);
+  --primary: var(--ui-ink); --primary-foreground: var(--ui-surface); --primary-hover: color-mix(in srgb, var(--ui-ink) 88%, var(--ui-surface));
+  --secondary: var(--ui-bar); --muted: var(--ui-bar); --muted-foreground: var(--ui-muted);
+  --hover: color-mix(in srgb, var(--ui-ink) 6%, var(--ui-surface));
+  --border: var(--ui-line); --input: var(--ui-line);
+  --ring: color-mix(in srgb, var(--ui-accent) 40%, transparent);
+  --radius: 0.5rem;
+  --r-sm: calc(var(--radius) - 4px); --r-md: calc(var(--radius) - 2px); --r-lg: var(--radius); --r-xl: calc(var(--radius) + 4px);
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  /* Progress fills with the icon's four colours, deepened in light mode so the fill reads against its track. */
+  --progress: linear-gradient(90deg, light-dark(#f25fae, #ff8cc8), light-dark(#8b5cf6, #b596ff), light-dark(#4f9dff, #8ec0ff), light-dark(#2fcf9d, #5fe3b8));
+  --progress-track: color-mix(in srgb, var(--ui-ink) 10%, transparent);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-motion: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-press: var(--ui-speed); --t-ui: 200ms; --t-reveal: 420ms;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+body {
+  font: 13px/1.38 var(--font); letter-spacing: -0.08px; color: var(--label);
+  -webkit-font-smoothing: antialiased; user-select: none; cursor: default;
+}
+button, input, textarea, output { font: inherit; color: inherit; letter-spacing: inherit; }
+/* Anything that responds to a click shows the hand; what cannot be used right now does not. */
+:is(button, select, summary, a[href], label:has(input, select), input[type="checkbox"], input[type="radio"], input[type="datetime-local"], [role="button"], [role="menuitem"]) { cursor: pointer; }
+:is(button, select, input):disabled, label:has(:disabled) { cursor: default; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 0; }
+:is(button, select, input, textarea, summary):focus-visible { border-color: var(--ui-accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+.drag { -webkit-app-region: drag; }
+.no-drag, .drag button { -webkit-app-region: no-drag; }
+
+.i { display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; }
+.i svg { width: 100%; height: 100%; }
+
+.wordmark { display: inline-flex; align-items: center; gap: 7px; font: 400 23px/1 var(--serif); letter-spacing: -0.01em; color: var(--label); }
+.wordmark .mark { width: auto; height: 28px; flex: none; }
+.wordmark > span { translate: 0 0.1em; }
+.link { border: 0; background: none; padding: 0; color: var(--accent); font-size: 12px; font-weight: 500; border-radius: var(--r-sm); }
+.link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* text inputs */
+textarea, input[type="text"], input[type="datetime-local"] {
+  width: 100%; border: 1px solid var(--input); border-radius: var(--r-md); background: var(--background); box-shadow: var(--shadow-xs);
+  padding: 7px 12px; outline: none; user-select: text; caret-color: var(--accent);
+  transition: box-shadow var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out);
+}
+textarea { resize: none; line-height: 1.45; min-height: 96px; field-sizing: content; max-height: 260px; }
+textarea:focus-visible, input[type="text"]:focus-visible, input[type="datetime-local"]:focus-visible { outline: none; border-color: var(--ui-accent); box-shadow: 0 0 0 3px var(--ring); }
+input[type="datetime-local"] { width: auto; min-height: 32px; padding-block: 0; font: inherit; color: inherit; }
+::placeholder { color: var(--muted-foreground); }
+
+/* checkbox: the tick is placed absolutely so it never changes the box's baseline, and a label lays the box and its
+   words out on one centred line, so ticking it cannot nudge the text. */
+input[type="checkbox"]:not(.switch) { appearance: none; position: relative; display: inline-block; flex: none; width: 16px; height: 16px; margin: 0; border: 1px solid color-mix(in srgb, var(--ui-ink) 30%, var(--ui-surface)); border-radius: 4px; background: var(--background); box-shadow: var(--shadow-xs); vertical-align: middle;
+  transition: background-color var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out); }
+input[type="checkbox"]:not(.switch):checked { background: var(--primary); border-color: var(--primary); }
+input[type="checkbox"]:not(.switch):checked::after { content: ""; position: absolute; left: 2.5px; top: 3px; width: 9px; height: 5px; border: solid var(--primary-foreground); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+input[type="checkbox"]:disabled { opacity: 0.5; }
+label:has(> input[type="checkbox"]):not(.offer-row) { display: flex; align-items: center; gap: 8px; }
+
+/* buttons */
+.primary { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--r-md); background: var(--primary); color: var(--primary-foreground); font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: var(--shadow-xs);
+  transition: filter var(--t-ui) var(--ease-out), transform var(--t-press) var(--ease-out), background-color var(--t-ui) var(--ease-out); }
+.primary:hover { background: var(--primary-hover); }
+.primary:active { transform: scale(0.99); }
+.primary:disabled { opacity: 0.5; pointer-events: none; }
+
+h1 { margin: 0; font: 600 16px/1.2 var(--font); letter-spacing: -0.01em; }
+
+.toast { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: var(--r-lg);
+  background: var(--popover); border: 1px solid var(--border); box-shadow: var(--shadow-lg); font-weight: 500;
+  animation: toast-in 280ms var(--ease-out); white-space: nowrap; }
+.toast.error { color: var(--danger); padding-right: 16px; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+
+/* the one authored moment: a picture's place shimmers while it is drawn, and the result resolves out of the blur */
+.work-pending::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12)) 50%, transparent 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.8s linear infinite; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes resolve { from { filter: blur(14px); opacity: 0.4; transform: scale(1.04); } to { filter: blur(0); opacity: 1; transform: scale(1); } }
+
+code { font: 12px var(--mono); }
+
+/* ---------- system preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  .work-pending::after { animation: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --hairline: light-dark(rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.35)); --hairline-strong: light-dark(rgb(0 0 0 / 0.45), rgb(255 255 255 / 0.5)); --label-2: var(--label); }
+}

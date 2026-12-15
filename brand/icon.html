@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Abliterato icon</title>
+    <style>
+      /* 1024×1024 canvas. BLEED=0: the macOS app-icon grid (824 pt artwork, 100 pt margin) with a soft drop shadow.
+         BLEED=1: the squircle fills the canvas with no shadow (home-screen icons, which get their own mask). */
+      html,
+      body {
+        margin: 0;
+        width: 1024px;
+        height: 1024px;
+        background: transparent;
+        overflow: hidden;
+      }
+      .stage {
+        position: relative;
+        width: 1024px;
+        height: 1024px;
+      }
+      .tile {
+        position: absolute;
+        left: 100px;
+        top: 100px;
+        width: 824px;
+        height: 824px;
+      }
+      .stage[data-bleed="1"] .tile {
+        left: 0;
+        top: 0;
+        width: 1024px;
+        height: 1024px;
+      }
+      .tile svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage" data-bleed="{{BLEED}}">
+      <div class="tile">
+        <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="clip"><path d="{{SQUIRCLE}}" /></clipPath>
+
+            <!-- backdrop: a bright wash of peach, rose, violet, sky and mint that the paper-white mascot stands out from -->
+            <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffab85" />
+              <stop offset="0.5" stop-color="#b596ff" />
+              <stop offset="1" stop-color="#78e8c2" />
+            </linearGradient>
+            <radialGradient id="sky" cx="0.88" cy="0.08" r="0.75">
+              <stop offset="0" stop-color="#8ec0ff" stop-opacity="1" />
+              <stop offset="1" stop-color="#8ec0ff" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="rose" cx="0.12" cy="0.22" r="0.62">
+              <stop offset="0" stop-color="#ff8cc8" stop-opacity="0.95" />
+              <stop offset="1" stop-color="#ff8cc8" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="mint" cx="0.08" cy="0.96" r="0.6">
+              <stop offset="0" stop-color="#5fe3b8" stop-opacity="0.95" />
+              <stop offset="1" stop-color="#5fe3b8" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="violet" cx="0.86" cy="0.92" r="0.62">
+              <stop offset="0" stop-color="#9a6dff" stop-opacity="0.85" />
+              <stop offset="1" stop-color="#a680ff" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- glass: light from above. A broad specular sheet across the top, a thin bright rim, a darker base rim. -->
+            <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.32" />
+              <stop offset="0.2" stop-color="#fff" stop-opacity="0.08" />
+              <stop offset="0.45" stop-color="#fff" stop-opacity="0" />
+              <stop offset="1" stop-color="#000" stop-opacity="0.04" />
+            </linearGradient>
+            <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.9" />
+              <stop offset="0.5" stop-color="#fff" stop-opacity="0.25" />
+              <stop offset="1" stop-color="#000" stop-opacity="0.12" />
+            </linearGradient>
+            <radialGradient id="caustic" cx="0.5" cy="1.05" r="0.75">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.2" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- the mascot stands on the wash: a soft indigo contact shadow lifts the paper-white body off the pastels -->
+            <filter id="lift" x="-30%" y="-20%" width="160%" height="150%" color-interpolation-filters="sRGB">
+              <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#2e2767" flood-opacity="0.26" />
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#2e2767" flood-opacity="0.22" />
+            </filter>
+
+            <filter id="blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="70" /></filter>
+            <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+              <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#000" flood-opacity="0.22" />
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.12" />
+            </filter>
+          </defs>
+
+          <!-- tile shadow (grid only) -->
+          <path class="shadow" d="{{SQUIRCLE}}" fill="#000" filter="url(#shadow)" opacity="0" />
+
+          <g clip-path="url(#clip)">
+            <rect width="1024" height="1024" fill="url(#base)" />
+            <rect width="1024" height="1024" fill="url(#sky)" />
+            <rect width="1024" height="1024" fill="url(#rose)" />
+            <rect width="1024" height="1024" fill="url(#mint)" />
+            <rect width="1024" height="1024" fill="url(#violet)" />
+            <rect width="1024" height="1024" fill="url(#caustic)" />
+
+            <!-- the mascot -->
+            <g filter="url(#lift)">
+              <g transform="{{MASCOT_XFORM}}">{{MASCOT_MARKUP}}</g>
+            </g>
+
+            <!-- glass sheet on top of everything, plus a soft specular lens along the top edge -->
+            <rect width="1024" height="1024" fill="url(#sheen)" />
+            <ellipse cx="512" cy="-40" rx="620" ry="250" fill="#fff" opacity="0.2" filter="url(#blur)" />
+            <path d="{{SQUIRCLE}}" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="22" transform="translate(512 512) scale(0.985) translate(-512 -512)" />
+          </g>
+          <!-- rim light: a 1.5% inset stroke that reads as the glass edge -->
+          <path d="{{SQUIRCLE}}" fill="none" stroke="url(#rim)" stroke-width="10" clip-path="url(#clip)" />
+        </svg>
+      </div>
+    </div>
+    <script>
+      const bleed = document.querySelector(".stage").dataset.bleed === "1";
+      document.querySelector(".shadow").setAttribute("opacity", bleed ? "0" : "1");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "huihui-3.6-27b",
+    "name": "Most capable",
+    "detail": "Qwen3.6 27B \u00b7 Huihui",
+    "memoryGB": 32,
+    "repo": "mradermacher/Huihui-Qwen3.6-27B-abliterated-GGUF",
+    "revision": "325c3fa64da2e98e8427244a8c8325a2cca68505",
+    "file": {
+      "path": "Huihui-Qwen3.6-27B-abliterated.Q4_K_M.gguf",
+      "size": 16547399808,
+      "sha256": "e893b14906e582ff14ccf13cd9e4b2d50bf7848413cd695a313d03f905118461"
+    }
+  },
+  {
+    "id": "huihui-3.5-9b",
+    "name": "Balanced",
+    "detail": "Qwen3.5 9B \u00b7 Huihui",
+    "memoryGB": 12,
+    "repo": "mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF",
+    "revision": "419ca34f424adbd9276c09e0271cb6b718e8da1d",
+    "file": {
+      "path": "Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf",
+      "size": 5627045248,
+      "sha256": "ea1858ef4dc4b648b8dbb44612962a0333e945060dd0545ac0f28d7c4416e4b3"
+    }
+  },
+  {
+    "id": "huihui-4b",
+    "name": "Quick",
+    "detail": "Qwen3 4B \u00b7 Huihui",
+    "memoryGB": 8,
+    "repo": "mradermacher/Huihui-Qwen3-4B-Instruct-2507-abliterated-GGUF",
+    "revision": "c9e90669eeb205d5af35c28a3e9983fc9293c2ec",
+    "file": {
+      "path": "Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf",
+      "size": 2497281312,
+      "sha256": "b1324e2f1bd2e0610d591f54f93e38d90b187f69d1f215f4cace349eade678d7"
+    }
+  }
+]

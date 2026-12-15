@@ -1,0 +1,75 @@
+# Engine runtime data (lives in the checkout for development, in ~/Library/Application Support/Abliterato for users)
+models/
+loras/
+.venv/
+outputs/
+.tmp/
+*.sock
+.abimg-daemon.log
+runtime.json
+python/
+.uv-cache/
+/bin/uv
+/userdata/
+/workspace-data/
+/chat.json
+/chats/
+/.claude/settings.local.json
+/.codex/
+*.p12
+*.pfx
+/web/.data/
+/web/public/downloads.json.lock
+/web/public/downloads.json.tmp
+
+# Benchmarks keep their scripts; drop their artifacts
+bench/*.png
+bench/*.log
+bench/*.bak-*
+bench/*.prev.py
+bench/batch-*/
+bench/batch-src/
+bench/netcheck/*.log
+bench/netcheck/*.lsof
+bench/netcheck/*.nettop
+bench/netcheck/*.summary
+bench/netcheck/*.samples
+bench/netcheck/*.out
+
+# Python
+__pycache__/
+*.pyc
+
+# JS tooling
+node_modules/
+dist/
+.build/
+.cache/
+*.tsbuildinfo
+.scratch/
+.learnings/
+.playwright-mcp/
+playwright-report/
+test-results/
+.vercel/
+
+# Desktop app
+app/.userdata/
+app/vendor/
+app/build-stage/
+app/shots/
+app/test-fixtures/
+app/.npm-cache/
+app/.electron-cache/
+app/npm-install.log
+app/package-lock.json
+app/.npmrc
+
+# Brand render scratch
+brand/dist/
+
+# Env + OS
+.env
+.env.*
+!.env.example
+.DS_Store

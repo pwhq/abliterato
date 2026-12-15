@@ -1,0 +1,18 @@
+/* The colour wash behind the first-run screens (see backdrop.js). Only transforms animate; grain stops banding. */
+.setup-backdrop { --bd-wash: 0.55; --bd-grain: 0.22; position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.setup-titlebar, .setup-page { position: relative; z-index: 1; }
+.bd-blob { position: absolute; width: 78vmax; height: 78vmax; margin: -39vmax 0 0 -39vmax; border-radius: 50%; opacity: var(--bd-wash); will-change: transform; }
+.bd-rose { left: 8%; top: 12%; background: radial-gradient(circle, #ff8cc8 0%, transparent 62%); animation: bd-drift-a 34s ease-in-out infinite alternate; }
+.bd-violet { left: 92%; top: 8%; background: radial-gradient(circle, #9a6dff 0%, transparent 62%); animation: bd-drift-b 41s ease-in-out infinite alternate; }
+.bd-sky { left: 12%; top: 96%; background: radial-gradient(circle, #8ec0ff 0%, transparent 62%); animation: bd-drift-b 38s ease-in-out -12s infinite alternate; }
+.bd-mint { left: 90%; top: 92%; background: radial-gradient(circle, #5fe3b8 0%, transparent 62%); animation: bd-drift-a 46s ease-in-out -20s infinite alternate; }
+.bd-grain { position: absolute; inset: 0; opacity: var(--bd-grain); mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* A calm pool of the surface colour behind the column keeps the words on a clean ground. */
+.bd-halo { position: absolute; inset: 0; background: radial-gradient(ellipse 44% 56% at 50% 48%, var(--ui-surface) 40%, transparent 100%); opacity: 0.86; }
+.setup-backdrop[data-still="true"] .bd-blob { animation-play-state: paused; }
+@keyframes bd-drift-a { to { transform: translate(14vmax, 9vmax) scale(1.18); } }
+@keyframes bd-drift-b { to { transform: translate(-12vmax, 11vmax) scale(0.9); } }
+@media (prefers-color-scheme: dark) { .setup-backdrop { --bd-wash: 0.3; --bd-grain: 0.16; } }
+@media (prefers-reduced-motion: reduce) { .bd-blob { animation: none; } }
+@media (max-width: 640px) { .bd-halo { background: radial-gradient(ellipse 90% 60% at 50% 48%, var(--ui-surface) 45%, transparent 100%); } }

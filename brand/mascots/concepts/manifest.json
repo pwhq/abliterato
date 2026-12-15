@@ -1,0 +1,71 @@
+{
+  "project": "Abliterato",
+  "job": "Agent mascot concepts",
+  "stage": "static design selection",
+  "design_reference": {
+    "path": "../../../DESIGN.md",
+    "sha256": "f4eb71772d554b792a299ceb04d3ff36c24fa6552822bd26f2cbbe94ebe31e6f"
+  },
+  "visual_reference": {
+    "type": "user attachment",
+    "sha256": "559c9f8eb22b8c87908b26b53ea64e675679302a87b84a1fdc3d4bcef12d40f4"
+  },
+  "implementation_reference": "https://github.com/CopilotKit/openbot/blob/77b2659eae62e17d639f8d8d811baefd1fb76a57/app/src/components/agents/bot-orb.tsx",
+  "generation": {
+    "engine": "Abliterato (MLX)",
+    "model": "Qwen-Image-2.1, Heretic encoder",
+    "adapter": "Lightning v2-RL",
+    "steps": 4,
+    "quantization_bits": 8,
+    "canvas_px": [768, 768]
+  },
+  "delivery": {
+    "format": "transparent PNG",
+    "canvas_px": [512, 512],
+    "comparison": "selection.png"
+  },
+  "candidates": [
+    {
+      "file": "01-pip.png",
+      "name": "Pip",
+      "seed": 45117,
+      "prompt": "Redraw the provided ghost illustration as a single original full-body character portrait. Replace the entire crowd and all stars with one little floating ghost, centered, alone on a perfectly flat, solid medium periwinkle-blue background. Make a slightly tilted pear-shaped porcelain-white ghost with a smooth domed head continuous with the body, two small unequal foot nubs, one flipper raised in hello on the right, the other flipper hanging down. Two tiny widely spaced dark purple dot eyes and a small happy open dusty-rose bean-shaped mouth high on the face. Same endearing understated hand-drawn 2D cel style and dark indigo ink contour as the reference, light periwinkle cel shadow tucked under the belly. Most of the belly is bare white. Entire little figure visible with a generous blue margin on all sides. A single isolated mascot, square image, no other objects, no text, no floor, no cast shadow, no rim or starfield.",
+      "reference": "user attachment"
+    },
+    {
+      "file": "02-fold.png",
+      "name": "Fold",
+      "seed": 45118,
+      "prompt": "Redesign the silhouette as a soft little living scrap of paper. Its broad nearly square body has rounded bottom corners, two tiny uneven feet, and a big turned-down dog-ear replacing its upper right corner. Make the dog-ear a clearly visible triangular flap with a pale lavender underside and one diagonal inked fold. One tiny mitten rests against its cheek. Give it a small thoughtful, crooked closed smile. It is a shy paper ghost with a face, not a page of writing; keep the body completely blank apart from the face and fold. Keep the illustration style of the provided character: a soft milky-white ghost, a simple dark indigo hand-inked outline, two small plum dot eyes with no highlights, a light periwinkle cel shadow. Quietly funny, very few lines. Only one original character, full body centered with clear generous margin on an absolutely plain uniform medium periwinkle-blue background. All of the silhouette is inside the square canvas. No other objects, no text, no stars, no sticker rim, ground, cast shadow or 3D effects.",
+      "reference": "Pip, original generated cel"
+    },
+    {
+      "file": "03-loop.png",
+      "name": "Loop",
+      "seed": 45119,
+      "prompt": "Give this squat, rounded ghost one large upright hollow loop growing from the top of its head. This is its identifying feature. The loop is a single soft thick porcelain-white arch, drawn like an upside-down U-shaped padlock shackle with both ends attached to the dome. The center of the loop is a clearly open hole showing the blue background, about a fifth of the body width. It is made of the same soft material as the ghost and leans slightly to one side. Plump round belly, tiny foot nubs, a flipper at each side, a quiet confident smile. A living ghost with an arched forelock, no metal, no actual lock, no keyhole. Keep the illustration style of the provided character: a soft milky-white ghost, a simple dark indigo hand-inked outline, two small plum dot eyes with no highlights, a light periwinkle cel shadow. Quietly funny, very few lines. Only one original character, full body centered with clear generous margin on an absolutely plain uniform medium periwinkle-blue background. All of the silhouette is inside the square canvas. No other objects, no text, no stars, no sticker rim, ground, cast shadow or 3D effects.",
+      "reference": "Pip, original generated cel"
+    },
+    {
+      "file": "04-skim.png",
+      "name": "Skim",
+      "seed": 45120,
+      "prompt": "Completely change its silhouette to a gliding horizontal comma: on the RIGHT a round plump face and body, on the LEFT one long pointed ghost tail sweeping backward and curling up. Give it two tiny mitten flippers, one reaching forward. Remove the feet. Its rightward three-quarter face still shows both dot eyes and a happy open dusty pink grin. A single lively airborne brushstroke, noticeably wider than tall. The tail flows out of the body, it is not a separate object. A still cel without speed lines, fish fins or smoke. Keep the illustration style of the provided character: a soft milky-white ghost, a simple dark indigo hand-inked outline, two small plum dot eyes with no highlights, a light periwinkle cel shadow. Quietly funny, very few lines. Only one original character, full body centered with clear generous margin on an absolutely plain uniform medium periwinkle-blue background. All of the silhouette is inside the square canvas. No other objects, no text, no stars, no sticker rim, ground, cast shadow or 3D effects.",
+      "reference": "Pip, original generated cel"
+    },
+    {
+      "file": "05-puddle.png",
+      "name": "Puddle",
+      "seed": 45121,
+      "prompt": "Squash the entire ghost down into a very low, broad mochi-like mound. It is more than twice as wide as tall, with a smooth shallow dome and three wide scallops along its nearly flat bottom. Two short flippers splay out from the sides and rest against the ground. Set its widely spaced dot eyes very low with a tiny, content, slightly crooked closed smile between them. The upper head is bare white, no tufts or ears. Make the difference in height unmistakable: a relaxed puddle of a ghost, not a standing one, and no separate puddle underneath it. Keep the illustration style of the provided character: a soft milky-white ghost, a simple dark indigo hand-inked outline, two small plum dot eyes with no highlights, a light periwinkle cel shadow. Quietly funny, very few lines. Only one original character, full body centered with clear generous margin on an absolutely plain uniform medium periwinkle-blue background. All of the silhouette is inside the square canvas. No other objects, no text, no stars, no sticker rim, ground, cast shadow or 3D effects.",
+      "reference": "Pip, original generated cel"
+    },
+    {
+      "file": "06-orbit.png",
+      "name": "Orbit",
+      "seed": 45122,
+      "prompt": "Turn it into a round little moon ghost with two tiny dangling feet and flippers held close to the body. Its identifying feature is ONE pale lavender Saturn ring tilted up toward the right around the lower belly. Draw a single flat elliptical ribbon that passes behind the body on the far side and in front on the near side. Leave two open blue gaps between the ring ends and the body's left and right sides. Keep the entire face above the band: two small ink dot eyes and a tiny open round dusty-pink surprised mouth. Give the ring the same ink outline as the body. No moons, planets, antennae or stars around it. Keep the illustration style of the provided character: a soft milky-white ghost, a simple dark indigo hand-inked outline, two small plum dot eyes with no highlights, a light periwinkle cel shadow. Quietly funny, very few lines. Only one original character, full body centered with clear generous margin on an absolutely plain uniform medium periwinkle-blue background. All of the silhouette is inside the square canvas. No other objects, no text, no stars, no sticker rim, ground, cast shadow or 3D effects.",
+      "reference": "Pip, original generated cel"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="wire-title wire-desc">
+  <title id="wire-title">Abliterato: Wire loop</title>
+  <desc id="wire-desc">A single rounded indigo stroke curls from the raised mitten, around the body, through the wire shackle, and back to the shoulder.</desc>
+  <path fill="#FAF8F2" d="M105 77 Q119 71 135 72 Q147 72 155 77 C174 83 185 96 186 118 L187 143 C187 156 197 167 197 181 C197 204 180 217 159 217 H103 C79 217 63 205 63 182 V163 C56 157 54 148 58 138 Q62 127 68 125 C70 105 81 85 105 77 Z"/>
+  <path fill="#8DB9E7" d="M153 76 C173 79 186 95 187 118 L188 143 C189 155 198 169 198 181 C198 202 185 216 159 218 H139 C164 212 183 203 183 182 C183 166 175 157 175 142 L175 119 C175 99 168 86 153 76 Z"/>
+  <path fill="#E9A5BE" d="M58 143 Q59 155 67 155 Q80 148 86 137 Q88 148 78 157 L68 169 Q60 164 58 155 Z M64 178 Q69 202 95 207 Q117 212 143 209 L156 216 Q130 221 105 217 Q68 215 64 193 Z"/>
+  <path fill="none" stroke="#2E2767" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" d="
+    M75 149 C79 145 88 141 87 134 C86 126 79 123 73 125
+    C62 127 54 140 57 151 Q58 158 64 164 L64 181
+    C64 203 79 216 102 216 H158 C182 216 197 203 197 181
+    C197 165 186 156 186 141 L185 117 C184 96 173 83 154 76
+    C159 67 164 56 162 45 C160 30 148 21 134 21
+    C115 21 101 33 100 51 Q99 64 105 77 C90 82 78 91 73 104"/>
+  <g fill="#2E2767">
+    <circle cx="100" cy="117" r="4.9"/><circle cx="140" cy="120.5" r="4.9"/>
+    <path transform="translate(112 178) rotate(4)" d="M-1.4 .2 a3.2 3.2 0 1 1 2.8 0 l1 4.9 h-4.8 Z"/>
+  </g>
+  <path d="M110 132 Q117 140 127 133" fill="none" stroke="#2E2767" stroke-width="3" stroke-linecap="round"/>
+</svg>

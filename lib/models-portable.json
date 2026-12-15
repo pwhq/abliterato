@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "name": "Abliterato portable Qwen-Image-2.1",
+  "minimum_memory_gb": 16,
+  "hosts": [
+    "huggingface.co",
+    "*.hf.co"
+  ],
+  "total_bytes": 12754700100,
+  "repos": [
+    {
+      "repo": "leejet/Qwen-Image-2.1-GGUF",
+      "revision": "0bca76da6edd8a18211e9717454615c1bbaaf6ed",
+      "dest": "models/portable",
+      "license": "Qwen Research License (non-commercial)",
+      "files": [
+        {
+          "path": "qwen_image_2.1-Q4_K.gguf",
+          "size": 4197494816,
+          "sha256": "29f9c83c249ff0292fb2943fceddfa2319b446601866c82a4f8be062abea72c2"
+        }
+      ]
+    },
+    {
+      "repo": "pottokao/Qwen-Image-2.1-Text-Encoder-Heretic-GGUF",
+      "revision": "23813717f7f9282b372c23c7207468a7a168fa68",
+      "dest": "models/portable",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "qwen3vl_8b_heretic-Q4_K_M.gguf",
+          "size": 5027785376,
+          "sha256": "1338274ac7a6344f262a16c7a52d1bd7fe789307d252733b23ea421126e5d343"
+        },
+        {
+          "path": "mmproj-qwen3vl_8b_heretic-f16.gguf",
+          "size": 1159030464,
+          "sha256": "4649839491c8df1ebc9bed2de158ad2a45b53ed1d3b311d92a69056b6764f101"
+        },
+        {
+          "path": "LICENSE",
+          "size": 11358,
+          "oid": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+        },
+        {
+          "path": "NOTICE",
+          "size": 887,
+          "oid": "722792495bb5440bfb13470c16c4e67a286cbb56"
+        }
+      ]
+    },
+    {
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+      "dest": "models/portable",
+      "license": "Qwen Research License (non-commercial)",
+      "files": [
+        {
+          "path": "vae/qwen_image_2.1_vae_bf16.safetensors",
+          "size": 675509688,
+          "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9"
+        }
+      ]
+    },
+    {
+      "repo": "Qwen/Qwen-Image-2.1",
+      "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+      "dest": "models/portable/base",
+      "license": "Qwen Research License (non-commercial)",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 7831,
+          "oid": "13ae08d5a5828f508cf0e852b1b316c0c0bbb9b3"
+        }
+      ]
+    },
+    {
+      "repo": "lightx2v/Qwen-Image-2.1-Lightning-v2-RL",
+      "revision": "682b2529ffb5ae9ba39ceb81a31ce99e602da2ee",
+      "dest": "loras/_lightning_v2rl",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 13704,
+          "oid": "c5f6dbafb0f04d63bd85f822afe5cadee3269c60"
+        },
+        {
+          "path": "inference_config.json",
+          "size": 461,
+          "oid": "4725e3606df983d96f4621d91e813c7b719ba44c"
+        },
+        {
+          "path": "qwen_image_21_lightning_v2_rl_4steps_lora_rank64.safetensors",
+          "size": 688056648,
+          "sha256": "02363ec990ef2c908be8be3fc5e757d169830efe09bc03490af8c5ead3b09c6d"
+        }
+      ]
+    },
+    {
+      "repo": "Comfy-Org/Qwen-Image-2.1",
+      "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+      "dest": "loras/_comfy",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "loras/p_q_image_2.1_8_steps_v0.1_comfyui_bf16.safetensors",
+          "size": 335621112,
+          "sha256": "0c9ff10dc5f8007ed53db3e9084f7082b60d5c82d4e2eb74326048e0d55740eb"
+        }
+      ]
+    },
+    {
+      "repo": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-LoRA-v0.1",
+      "revision": "4c99bdf94798f8c6dfb146ac6d2ff65089aaf563",
+      "dest": "loras/_chatrlabs",
+      "license": "see LICENSE in the repo",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 7831,
+          "oid": "13ae08d5a5828f508cf0e852b1b316c0c0bbb9b3"
+        },
+        {
+          "path": "README.md",
+          "size": 8788,
+          "oid": "3cbf5631a4956e97b654b226ed2e4e48d0f5f296"
+        },
+        {
+          "path": "chatrlabs-omni-lora-v0.1-bf16.safetensors",
+          "size": 671151136,
+          "sha256": "5991a9845bc5251240febf944f653505a00966515b77073f2c639c4dfcba672a"
+        }
+      ]
+    }
+  ],
+  "post": []
+}

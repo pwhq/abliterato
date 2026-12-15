@@ -1,0 +1,26 @@
+{
+  "macos-arm64": {
+    "version": "2.0.0",
+    "size": 576033588,
+    "sha256": "ac5d4dcfcb8c6b9fcc148cc584bcac2f518ae6611fd8becda0654f3e74531748",
+    "url": "/downloads/Abliterato-2.0.0-macos-arm64.dmg",
+    "date": "2026-12-10",
+    "signed": false
+  },
+  "windows-x64": {
+    "version": "2.0.0",
+    "size": 247750289,
+    "sha256": "538c97a40ff8036f60665fad67aac31988de589b9635ee784b74163743598d4b",
+    "url": "/downloads/Abliterato-2.0.0-windows-x64.zip",
+    "date": "2026-12-10",
+    "signed": false
+  },
+  "linux-x64": {
+    "version": "2.0.0",
+    "size": 232361481,
+    "sha256": "3fb79288d97e719b87db3a56803cb4045f7e86db4c5d2ffac1732c9c05e29449",
+    "url": "/downloads/Abliterato-2.0.0-linux-x64.tar.gz",
+    "date": "2026-12-10",
+    "signed": false
+  }
+}

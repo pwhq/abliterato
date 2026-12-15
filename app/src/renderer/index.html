@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' img: blob: data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Abliterato</title>
+<link rel="stylesheet" href="assets/design-tokens.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mascot.css">
+<link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="onboarding.css">
+<link rel="stylesheet" href="backdrop.css">
+<link rel="stylesheet" href="button-icons.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="startup" role="status">Checking chat on this computer…</div>
+<section id="workspace" inert aria-label="Chat workspace">
+  <aside id="chatRail" aria-label="Conversations">
+    <div class="rail-brand drag"><span class="wordmark" translate="no"><img class="mark" src="assets/mark.svg" width="16" height="24" alt=""><span>Abliterato</span></span><button type="button" class="work-button icon-only" id="closeRail" data-ico="panel-left-close" aria-label="Close sidebar" title="Close sidebar"></button></div>
+    <div class="rail-actions"><button class="work-button" id="newChat" type="button"><span class="i" data-icon="new-chat" aria-hidden="true"></span>New Chat</button>
+      <label class="rail-search" data-ico="search"><span class="sr-only">Search chats</span><input type="text" id="chatSearch" placeholder="Search chats" autocomplete="off" spellcheck="false"></label></div>
+    <h2 class="rail-heading">Chats</h2><nav id="threadList" aria-label="Chat history"></nav>
+    <button class="work-button rail-download" id="downloadPill" type="button" hidden></button>
+    <button class="work-button rail-settings" id="workSettings" type="button"><span class="i" data-icon="sliders" aria-hidden="true"></span>Settings</button>
+  </aside>
+  <main class="conversation">
+    <header class="chat-header drag"><button type="button" class="work-button icon-only" id="backToParent" data-ico="arrow-left" aria-label="Back to main chat" title="Back to main chat" hidden></button><button type="button" class="work-button icon-only" id="toggleRail" aria-controls="chatRail" data-ico="panel-left" aria-label="Open sidebar" title="Open sidebar"></button>
+      <label class="header-model"><span class="sr-only">Which AI answers</span><select id="chatModel"></select></label>
+      <button type="button" class="local-chip" data-ico="shield-check" data-open="localGuide" title="How your AI stays private">Private</button>
+       <h1 id="chatTitle">New chat</h1>
+       <button type="button" class="work-button icon-only" id="openComputer" data-ico="eye" aria-label="Computer" title="Computer" aria-haspopup="dialog" hidden></button>
+       <button type="button" class="work-button" id="openGallery" data-ico="files" aria-label="Media &amp; Files" title="Media &amp; Files" aria-controls="artifactPane" aria-expanded="false"><span>Media &amp; Files</span></button>
+      <button type="button" class="work-button icon-only" id="chatOptions" aria-label="Settings" title="Settings"><span class="i" data-icon="sliders" aria-hidden="true"></span></button></header>
+    <div class="conversation-body"><div id="threadScroll" tabindex="0" aria-label="Conversation messages">
+      <div id="chatWelcome"><h2>What would you like to do?</h2><p>Ask a question, make a picture, or work on files in a folder you choose.</p></div>
+        <div id="messages"></div><p id="compactStatus" role="status" hidden>Preparing a chat summary…</p><div id="taskCard"></div><div id="helperCards" aria-label="Helpers working on this chat"></div>
+    </div>
+    <aside id="artifactPane" hidden aria-labelledby="galleryTitle">
+      <header><div class="gallery-heading"><h2 id="galleryTitle">Media &amp; files</h2><small id="gallerySubtitle"></small></div>
+        <button type="button" class="work-button" id="stopArtifact" data-ico="square" hidden>Stop Task</button>
+        <button type="button" class="work-button icon-only" id="closeArtifact" data-ico="x" aria-label="Close gallery" title="Close"></button></header>
+      <section id="galleryBrowse" aria-label="Browse attachments"><div class="gallery-toolbar"><div id="galleryFilters" role="group" aria-label="Filter items">
+        <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="image" aria-pressed="false">Images</button><button type="button" data-filter="file" aria-pressed="false">Files</button></div>
+        <button type="button" class="work-button" id="gallerySelect" data-ico="check" aria-pressed="false">Select</button></div>
+        <div id="galleryItems"></div><p id="galleryEmpty" class="gallery-notice" role="status"></p>
+        <footer id="gallerySelection" hidden><span id="gallerySelectedCount" role="status"></span><button type="button" class="work-button ink" id="gallerySaveSelected" data-ico="download">Save Selected…</button></footer>
+      </section>
+      <section id="galleryDetail" hidden aria-label="Item preview"><div class="gallery-toolbar"><button type="button" class="work-button" id="galleryBack" data-ico="files">Browse All</button>
+        <div class="gallery-navigation"><button type="button" class="work-button icon-only" id="galleryPrev" data-ico="arrow-left" aria-label="Previous item" title="Previous item"></button><span id="galleryCounter" role="status" tabindex="-1"></span><button type="button" class="work-button icon-only" id="galleryNext" data-ico="arrow-right" aria-label="Next item" title="Next item"></button></div></div>
+        <div id="galleryStage" tabindex="0" aria-label="Preview"><img id="artifactImage" hidden alt="" draggable="false"><pre id="artifactText" hidden></pre><p id="artifactStatus" class="gallery-notice" role="status"></p></div>
+        <div class="gallery-caption"><h3 id="artifactName"></h3><small id="artifactMeta"></small></div>
+        <div class="gallery-actions"><button type="button" class="work-button ink" id="saveArtifact" data-ico="download">Save As…</button><button type="button" class="work-button" id="fullscreenArtifact" data-ico="maximize-2">Full Screen</button><button type="button" class="work-button" id="zoomArtifact" data-ico="plus">Actual Size</button><button type="button" class="work-button" id="useArtifact" data-ico="wand-sparkles">Edit This Image</button><button type="button" class="work-button" id="galleryJump" data-ico="message-circle">Show in Chat</button><button type="button" class="work-button" id="revealArtifact" data-ico="folder-search">Show in Folder</button></div>
+      </section>
+    </aside></div>
+    <form id="composer"><section class="goal-pinned" id="goalProgress" aria-label="Goal progress" hidden>
+      <details class="goal-card"></details>
+      <button type="button" class="link" id="editGoals" data-ico="pencil" aria-haspopup="dialog" hidden>Edit Goals</button>
+    </section><div id="laterList" aria-label="Waiting to send"></div><div id="draftFiles"></div><label class="sr-only" for="chatInput">Message</label><textarea id="chatInput" rows="1" placeholder="Message Abliterato…" spellcheck="false"></textarea>
+      <div class="compose-actions"><button type="button" class="work-button icon-only" id="chatAttach" data-ico="plus" aria-label="Attach" title="Attach pictures or text files"></button>
+        <button type="button" class="work-button" id="planMode" data-ico="pencil" aria-pressed="false" aria-label="Plan mode" title="Research and draft a plan before taking action" hidden>Plan</button>
+        <div class="compose-end">
+          <button type="button" class="work-button icon-only" id="sendLater" data-ico="clock" aria-label="Send Later" data-info="Send after this task finishes (Alt or Option + Enter)" hidden></button>
+          <button type="submit" class="work-button" id="sendChat" data-ico="arrow-up" aria-label="Send" data-info="Send message (Enter)"></button>
+          <div id="taskControls" role="group" aria-label="Task controls" hidden>
+            <button type="button" class="work-button" id="pauseTask" data-ico="pause" aria-label="Pause" data-info="Pause after the current step"></button>
+            <button type="button" class="work-button" id="stopTask" data-ico="square" aria-label="Stop" data-info="Stop this task and keep completed steps"></button>
+          </div>
+        </div></div>
+      <div class="usage-strip" id="usageStrip" hidden aria-label="This computer right now"></div>
+    </form>
+    <div id="composerHints" hidden><div class="hint-heading" id="hintHeading"></div><div id="hintChoices" role="listbox" aria-labelledby="hintHeading"></div><div id="hintEmpty" role="status" hidden></div></div>
+    <div class="welcome-actions" id="welcomeChips"><button type="button" class="work-button" data-example="picture" data-ico="image">Make a Picture</button><button type="button" class="work-button" data-example="folder" data-ico="folder-open">Work With Files</button></div>
+    <span id="workAnnounce" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+  </main>
+</section>
+<div id="threadMenu" class="menu" role="menu" aria-label="Chat options" hidden>
+  <button type="button" role="menuitem" data-act="rename" data-ico="pencil">Rename</button>
+  <button type="button" role="menuitem" data-act="compact" data-ico="minimize-2" title="Summarize earlier messages for future replies (/compact)">Compact Chat</button>
+  <button type="button" role="menuitem" data-act="locate" data-ico="folder-search">Show in Folder</button>
+  <button type="button" role="menuitem" data-act="remove" data-ico="trash-2" class="danger">Delete</button>
+</div>
+<div id="messageMenu" class="menu" role="menu" aria-label="Message options" hidden>
+  <button type="button" role="menuitem" data-act="fork" data-ico="git-branch">Fork from Here</button>
+  <button type="button" role="menuitem" data-act="undo" data-ico="undo-2" hidden>Undo</button>
+</div>
+<dialog id="computerView" aria-labelledby="computerHeading"><header><h2 id="computerHeading">Computer</h2><button type="button" id="closeComputer" class="work-button" data-ico="x">Close</button></header>
+  <section><p id="computerStatus" role="status"></p>
+    <div id="computerSetup"><p>Give this chat its own offline browser and folder. Commands run there while you use your desktop.</p>
+      <details><summary>Set up with Docker</summary><p>Start Docker with Linux containers. Save the setup file in an empty folder and run this command there once:</p><pre>docker build -t abliterato-computer:1 .</pre>
+        <button type="button" id="computerRecipe" class="work-button" data-ico="download">Save Setup File</button></details></div>
+    <div id="computerStage"><img id="computerScreen" alt="Live private browser. When you have control, click to interact or focus the screen and use the keyboard." draggable="false" hidden></div>
+    <p id="computerError" role="alert" hidden></p>
+    <div class="work-row"><button type="button" id="startComputer" class="work-button ink" data-ico="lock">Start Computer</button>
+      <button type="button" id="driveComputer" class="work-button ink" data-ico="play" hidden>Take Control</button>
+      <button type="button" id="zoomComputer" class="work-button" data-ico="plus" aria-pressed="false" hidden>Actual Size</button>
+      <button type="button" id="computerFolder" class="work-button" data-ico="folder-open" hidden>Open Folder</button>
+      <button type="button" id="stopComputerTask" class="work-button" data-ico="square" hidden>Stop Task</button>
+      <button type="button" id="disconnectComputer" class="work-button" data-ico="unplug" hidden>Disconnect</button></div>
+    <details id="computerTerminal" hidden><summary>Command output</summary><pre></pre></details>
+  </section></dialog>
+<dialog id="workspaceSettings" aria-labelledby="workspaceSettingsTitle"><header><h2 id="workspaceSettingsTitle">Settings</h2><button type="button" class="work-button" id="closeSettings" data-ico="check">Done</button></header>
+  <section><h3>This chat</h3>
+    <div class="setting"><h4>Folder <button type="button" class="info" data-ico="info" data-info="Abliterato can read and change files only inside the folder you choose for this chat. After you approve a file tool once, Approve All lets that tool run again without asking." aria-label="Abliterato can read and change files only inside the folder you choose for this chat. After you approve a file tool once, Approve All lets that tool run again without asking."></button></h4><p id="folderName"></p><div class="work-row"><button type="button" id="chooseFolder" class="work-button"><span class="i" data-icon="lock" aria-hidden="true"></span>Choose Folder</button><button type="button" id="forgetFolder" data-ico="folder-x" class="work-button" hidden>Remove Access</button></div></div>
+    <div class="setting" id="computerAccess"><h4>App <button type="button" class="info" data-ico="info" data-info="Abliterato can press buttons and fill in text in one app you choose. Approve All remembers your choice for one tool in this chat. App access ends when you quit Abliterato." aria-label="Abliterato can press buttons and fill in text in one app you choose. Approve All remembers your choice for one tool in this chat. App access ends when you quit Abliterato."></button></h4><p id="appName"></p><div class="work-row"><button type="button" id="listApps" class="work-button"><span class="i" data-icon="lock" aria-hidden="true"></span>Choose App</button><select id="appPicker" hidden aria-label="Running app"></select><button type="button" id="forgetApp" data-ico="unplug" class="work-button" hidden>Disconnect</button></div><p id="permissionStatus" role="status"></p></div>
+    <div class="setting"><h4>Routine <button type="button" class="info" data-ico="info" data-info="A routine is work Abliterato repeats for you in the background. To start one, just ask in the chat, for example: “Every morning, tell me what is new in my folder.” You approve it once." aria-label="A routine is work Abliterato repeats for you in the background. To start one, just ask in the chat, for example: “Every morning, tell me what is new in my folder.” You approve it once."></button></h4><p id="nextRoutine"></p><div class="work-row"><button type="button" id="stopRoutine" data-ico="square" class="work-button" hidden>Stop Routine</button></div></div></section>
+  <section><h3>Pictures</h3>
+    <label>Style <select id="imageModel"></select> <button type="button" class="info" data-ico="info" data-info="Standard follows the usual limits on what it will draw. Uncensored removes them." aria-label="Standard follows the usual limits on what it will draw. Uncensored removes them."></button></label>
+    <label>Quality <select id="workQuality"><option value="draft">Draft</option><option value="fast" selected>Fast</option><option value="hq">Best</option></select> <button type="button" class="info" data-ico="info" data-info="Draft makes a smaller picture more quickly. Fast takes about a minute. Best takes several minutes and adds detail." aria-label="Draft makes a smaller picture more quickly. Fast takes about a minute. Best takes several minutes and adds detail."></button></label></section>
+  <section><h3>Downloads</h3><p>Get smarter chat or picture making, or check on a download.</p><div class="work-row"><button type="button" class="work-button" id="imageSetup" data-ico="download">Open Downloads</button></div></section>
+  <section id="storage"><h3>Storage <button type="button" class="info" data-ico="info" data-info="Everything Abliterato saves lives in one folder: your chats, your pictures and the AI files it downloads. You can keep it on another drive. Changing it restarts Abliterato and starts fresh in the new folder; what is in the old folder stays there." aria-label="Everything Abliterato saves lives in one folder: your chats, your pictures and the AI files it downloads. You can keep it on another drive. Changing it restarts Abliterato and starts fresh in the new folder; what is in the old folder stays there."></button></h3><p id="storagePath"></p><div class="work-row"><button type="button" class="work-button" id="storageChange" data-ico="folder-input">Change Location</button><button type="button" class="work-button" id="storageShow" data-ico="folder-search">Show in Folder</button></div></section>
+  <section id="approvals"><h3>Approvals <button type="button" class="info" data-ico="info" data-info="When asking is off, file changes run with Undo, app actions run without a prompt and web requests can send information without asking. Abliterato still stays inside the folder and blocks local network addresses." aria-label="When asking is off, file changes run with Undo, app actions run without a prompt and web requests can send information without asking. Abliterato still stays inside the folder and blocks local network addresses."></button></h3><label><input type="checkbox" id="askBeforeSteps"> Ask before each step</label><p id="approvalHint"></p></section>
+  <section id="internet"><h3>Internet <button type="button" class="info" data-ico="info" data-info="Always Allow This Site remembers reads from one site. After one web approval, Approve All lets this chat and its helpers read from and send data to any public site. Plan and goal work still ask. The local-network block and VPN-only setting still apply." aria-label="Always Allow This Site remembers reads from one site. After one web approval, Approve All lets this chat and its helpers read from and send data to any public site. Plan and goal work still ask. The local-network block and VPN-only setting still apply."></button></h3><label><input type="checkbox" id="vpnOnly"> Only go online through a VPN</label><p id="vpnStatus" role="status"></p><div id="allowedSites" aria-label="Sites allowed to read in this chat"></div></section>
+  <section><h3>When the window is closed</h3><label><input type="checkbox" id="workBackground"> Keep working when I close the window</label><p id="backgroundHint"></p></section>
+  <section id="notifications" hidden><h3>Notifications</h3>
+    <div class="work-row"><label>General sound <select id="notificationSound"><option value="">Off</option></select></label>
+      <button type="button" id="previewSound" class="work-button" data-ico="play" disabled>Preview Sound</button></div>
+    <details id="eventSoundSettings"><summary>Sounds by event</summary><div id="eventSoundRows"></div>
+      <p>Turning the general sound off silences every event.</p></details>
+    <label><input type="checkbox" id="desktopNotifications"> Send desktop notifications while I’m away</label>
+    <p id="notificationHelp"></p>
+    <div class="work-row"><button type="button" id="openNotificationSettings" class="work-button" data-ico="sliders-horizontal">Open Notification Settings</button>
+      <button type="button" id="testNotification" class="work-button" data-ico="message-circle">Send Test Notification</button></div></section>
+  <section id="newChatApprovals"><h3>New chats</h3><label><input type="checkbox" id="askBeforeDefault"> Ask before each step</label></section>
+  <section id="appearance"><h3>Appearance</h3><label>Theme <select id="appTheme"><option value="system">Match System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></section>
+  <details class="advanced"><summary>Advanced</summary>
+    <label id="autoCompactSetting"><input type="checkbox" id="autoCompact"> Automatically summarize long chats</label>
+    <h4>Other chat options <button type="button" class="info" data-ico="info" data-info="Bigger options answer better but need more memory and space. Abliterato uses the best one this computer can run unless you pick another at the top of the chat." aria-label="Bigger options answer better but need more memory and space. Abliterato uses the best one this computer can run unless you pick another at the top of the chat."></button></h4><div id="modelDownloads"></div>
+    <h4>Use your own files <button type="button" class="info" data-ico="info" data-info="For people who already have AI files. Chat files are in the GGUF format; picture files are a complete Qwen-Image 2.1 folder." aria-label="For people who already have AI files. Chat files are in the GGUF format; picture files are a complete Qwen-Image 2.1 folder."></button></h4>
+    <div class="work-row"><button type="button" class="work-button" id="importChat" data-ico="file-plus">Add a Chat File</button><button type="button" class="work-button" id="importImage" data-ico="folder-plus">Add Picture Files</button></div>
+    <p><button type="button" class="link" data-ico="shield-check" data-open="localGuide">How your AI stays private</button></p></details>
+</dialog>
+<dialog class="plan-editor" id="goalEditor" aria-labelledby="editGoalsTitle"><form id="editGoalsForm">
+  <h2 id="editGoalsTitle">Edit goals</h2><label>One goal per line<textarea id="goalTitles" rows="5" required></textarea></label>
+  <p id="planGoalEditHint" hidden>Changing these goals replaces the remaining plan steps. Finished work stays in the chat.</p>
+  <p id="goalEditError" role="alert" hidden></p><div class="work-row"><button type="button" class="work-button" id="cancelGoalEdit" data-ico="x">Cancel</button><button type="submit" class="work-button ink" data-ico="check">Save Goals</button></div>
+</form></dialog>
+<dialog class="plan-editor" id="planEditor" aria-labelledby="editPlanTitle">
+  <form id="editPlanForm">
+    <h2 id="editPlanTitle">Edit plan</h2>
+    <label>Plan title<textarea id="planGoal" required maxlength="500" rows="2"></textarea></label>
+    <label>Goals, one per line<textarea id="planOutcomes" required rows="3"></textarea></label>
+    <label>Numbered steps<textarea id="planSteps" required rows="6"></textarea></label>
+    <label>Open questions<textarea id="planQuestions" maxlength="2000" rows="2"></textarea></label>
+    <p id="editPlanError" role="alert" hidden></p>
+    <div class="work-row"><button type="button" class="work-button" id="cancelPlanEdit" data-ico="x">Cancel</button><button type="submit" class="work-button ink" data-ico="check">Save Revision</button></div>
+  </form>
+</dialog>
+<section class="setup" id="setup" hidden aria-label="Setup">
+  <div class="setup-backdrop" id="setupBackdrop" aria-hidden="true"></div>
+  <div class="drag setup-titlebar"></div>
+  <div class="setup-page">
+    <div class="setup-figure" id="setupFigure"></div>
+
+    <div class="setup-view" data-view="welcome" hidden>
+      <p class="setup-eyebrow">Local and Unrestricted Personal Agents</p>
+      <h1>Welcome to Abliterato</h1>
+      <p class="setup-lede">Your own AI, running on this computer. Ask it questions, hand it files and have it make pictures.</p>
+      <ul class="setup-facts">
+        <li data-ico="lock"><strong>Private</strong><span>Your chats and files stay on this computer.</span></li>
+        <li data-ico="user-x"><strong>No account</strong><span>There is nothing to sign up for.</span></li>
+        <li data-ico="wifi-off"><strong>Works offline</strong><span>After one download, it runs with Wi-Fi off.</span></li>
+      </ul>
+      <div class="setup-actions"><button type="button" class="primary" id="setupBegin" data-ico-end="arrow-right">Get Started</button></div>
+    </div>
+
+    <div class="setup-view" data-view="start" hidden>
+      <h1>One small download to begin</h1>
+      <p class="setup-lede">Abliterato runs its AI on this computer, not in the cloud, so it downloads its AI first. <span id="startSize"></span></p>
+      <ul class="setup-check" id="setupCheck"></ul>
+      <p class="setup-note"><button type="button" class="link" data-ico="shield-check" data-open="localGuide">Who made this AI, and can it see my data?</button></p>
+      <p class="setup-problem" id="startProblem" role="alert" hidden></p>
+      <div class="setup-actions">
+        <button type="button" class="work-button" id="setupRecheck" data-ico="refresh-cw" hidden>Check Again</button>
+        <button type="button" class="primary" id="setupStart" title="Each file is checked against its pinned fingerprint before Abliterato uses it."><span class="i" data-icon="lock" aria-hidden="true"></span>Start Download</button>
+      </div>
+    </div>
+
+    <div class="setup-view" data-view="progress" hidden>
+      <h1 id="progressTitle">Getting chat ready</h1>
+      <div class="setup-progress" id="progressBlock">
+        <p class="setup-time" id="progressTime"></p>
+        <div class="setup-bar" id="progressBar" role="progressbar" aria-labelledby="progressTitle" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+        <p class="setup-meta"><span id="progressBytes"></span><span id="progressRate"></span></p>
+      </div>
+      <p class="setup-note" id="progressNote"></p>
+      <p class="setup-problem" id="progressProblem" role="alert" hidden></p>
+      <section id="notificationOffer" class="setup-panel" aria-labelledby="notificationOfferTitle" hidden>
+        <h2 id="notificationOfferTitle">Want a notification while you’re away?</h2>
+        <div id="setupNotificationChoice"><p>Get a desktop alert when your download is ready or a task needs your attention.</p>
+          <div class="setup-actions"><button type="button" class="work-button" id="setupNotificationsLater" data-ico="clock">Not Now</button>
+            <button type="button" class="work-button ink" id="setupNotificationsYes" data-ico="sliders-horizontal">Set Up Notifications</button></div></div>
+        <div id="setupNotificationManage" hidden><p id="setupNotificationHelp"></p><div class="setup-actions">
+          <button type="button" class="work-button" id="setupNotificationSettings" data-ico="sliders-horizontal">Open Notification Settings</button></div></div>
+      </section>
+      <section class="setup-panel" id="offer" aria-labelledby="offerTitle" hidden>
+        <h2 id="offerTitle"></h2>
+        <p id="offerLede"></p>
+        <div id="offerRows"></div>
+        <p class="setup-meta" id="offerTotal"></p>
+        <p class="setup-problem" id="offerProblem" role="alert" hidden></p>
+        <div class="setup-actions" id="offerActions">
+          <button type="button" class="work-button" id="offerNo" data-ico="clock">Not Now</button>
+          <button type="button" class="work-button ink" id="offerYes" title="Each file is checked against its pinned fingerprint before Abliterato uses it."><span class="i" data-icon="lock" aria-hidden="true"></span>Download in Background</button>
+        </div>
+      </section>
+      <section class="setup-panel setup-card" id="permissionCard" aria-labelledby="permissionCardTitle" hidden>
+        <div><h2 id="permissionCardTitle">Let Abliterato work in other apps</h2><p>Optional. It can press buttons and fill in text in an app you choose, one approved step at a time.</p></div>
+        <button type="button" class="work-button" id="permissionCardGo"><span class="i" data-icon="lock" aria-hidden="true"></span>Set Up</button>
+      </section>
+      <div class="setup-actions">
+        <button type="button" class="work-button" id="progressPause" data-ico="pause">Pause</button>
+        <button type="button" class="primary" id="progressDone" data-ico="check" hidden>Done</button>
+      </div>
+      <details class="setup-details"><summary>Where the downloads come from</summary><div id="setupSources" class="setup-sources"></div>
+        <p class="setup-meta">Saved in <code id="setupHome"></code> <button type="button" class="link" id="setupOpenHome" data-ico="folder-open">Show in Folder</button></p></details>
+    </div>
+
+    <div class="setup-view" data-view="ready" hidden>
+      <h1>Chat is ready</h1>
+      <p class="setup-lede" id="readyLede"></p>
+      <div class="setup-tries" id="readyTries">
+        <button type="button" class="work-button" data-try="ask" data-ico="message-circle">Ask a Question</button>
+        <button type="button" class="work-button" data-try="files" data-ico="folder-open">Work With Files</button>
+        <button type="button" class="work-button" data-try="picture" data-ico="image">Make a Picture</button>
+      </div>
+      <div class="setup-actions"><button type="button" class="primary" id="readyGo" data-ico-end="arrow-right">Start Chatting</button></div>
+    </div>
+
+    <p class="setup-foot">Paraworks LLC · support@paraworks.co</p>
+  </div>
+</section>
+
+<dialog id="localGuide" class="guide" aria-labelledby="localGuideTitle">
+  <h2 id="localGuideTitle">Nothing leaves without your say</h2>
+  <p>The AI inside Abliterato is built on Qwen, first trained by Alibaba in China. Who made it doesn’t change where it runs: here, on this computer, with no way out.</p>
+  <ul class="guide-facts">
+    <li data-ico="hard-drive"><strong>It’s a file, not a service</strong><span>The AI is a large file of numbers saved on this computer. It answers by doing arithmetic. It has no ability to connect to anything.</span></li>
+    <li data-ico="unplug"><strong>It is offline unless you say yes</strong><span>By default, you see each address and anything being sent. You can approve a group once or choose Approve All to let this chat and its helpers make future web requests.</span></li>
+    <li data-ico="lock"><strong>Your chats stay here</strong><span>Chats, files and pictures stay on this computer. There is no account, and nothing is reported to its makers or to us. A request you approve carries only what it shows you.</span></li>
+    <li data-ico="check"><strong>It acts only with your say</strong><span>You choose the folder or app it can use. You can approve a change once or let the same tool run again in this chat.</span></li>
+  </ul>
+  <p class="guide-proof"><strong>Check it yourself</strong> Turn off Wi-Fi and keep chatting. Everything still works.</p>
+  <p class="guide-foot">Abliterato goes online for web requests and to download the AI’s files from Hugging Face. In Settings you can make it wait for a VPN before it goes online.</p>
+  <div class="work-row guide-actions"><button type="button" class="work-button ink" id="localGuideDone" data-ico="check">Got It</button></div>
+</dialog>
+<dialog id="permissionGuide" class="guide" aria-labelledby="permissionTitle">
+  <h2 id="permissionTitle">Let Abliterato press buttons in apps you choose</h2>
+  <p>Abliterato only works in an app you pick for a chat. You can approve each change or remember a tool for that chat. Disconnect the app whenever you like.</p>
+  <ol class="guide-steps" id="guideSteps">
+    <li><strong>Open System Settings</strong><span id="guidePath"></span></li>
+    <li><strong>Turn on the switch next to <span data-app-name></span></strong>
+      <span class="guide-demo" aria-hidden="true"><img src="assets/mark.svg" width="12" height="18" alt=""><span data-app-name></span><span class="guide-switch"></span></span></li>
+    <li><strong>Confirm it’s you</strong><span>macOS may ask for Touch ID or your password.</span></li>
+  </ol>
+  <p class="guide-status" id="guideStatus" role="status"></p>
+  <p class="guide-move" id="guideMove" hidden>Abliterato is running outside your Applications folder, so macOS may not remember this setting. <button type="button" class="work-button" id="guideMoveGo" data-ico="folder-input">Move to Applications</button></p>
+  <details id="guideHelp"><summary>Something not working?</summary>
+    <dl>
+      <dt><span data-app-name></span> isn’t in the list</dt>
+      <dd>Click the plus button under the list and choose it, or drag it in from Finder. <button type="button" class="work-button" id="guideReveal" data-ico="folder-search">Show in Finder</button></dd>
+      <dt>The switch is on, but this still says waiting</dt>
+      <dd>Select <span data-app-name></span> in the list, click the minus button to remove it, then add it again. If that doesn’t help, restart Abliterato and it will bring you back here. <button type="button" class="work-button" id="guideRestart" data-ico="rotate-cw">Restart Abliterato</button></dd>
+      <dt>The switch is greyed out</dt>
+      <dd>Someone else manages this Mac. Ask them to allow Abliterato. Everything else works without it.</dd>
+    </dl>
+  </details>
+  <div class="work-row guide-actions"><button type="button" class="work-button" id="guideLater" data-ico="clock">Do This Later</button><button type="button" class="work-button ink" id="guideOpen"><span class="i" data-icon="lock" aria-hidden="true"></span>Open System Settings</button></div>
+</dialog>
+
+<ol id="toasts" popover="manual" aria-label="Notifications"></ol>
+<div id="infoTip" role="tooltip" popover="manual"></div>
+<div class="sr-only" role="status" aria-live="polite" id="sr"></div>
+</body>
+</html>

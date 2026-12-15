@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="pocket-title pocket-desc">
+  <title id="pocket-title">Abliterato: Pocket lock</title>
+  <desc id="pocket-desc">A compact, square-shouldered padlock character with two small feet, mitten hands, and a keyhole below its smile.</desc>
+  <defs>
+    <path id="pocket-shape" fill-rule="evenodd" clip-rule="evenodd" d="
+      M81 80 V65 C81 40 98 23 124 23 C151 23 169 40 169 65 V80 H173
+      C190 80 201 92 201 109 V145 C201 151 209 156 209 165 Q209 177 199 182
+      V189 Q199 210 180 215 C178 223 173 227 164 227 Q152 227 149 216 H103
+      C99 224 93 227 85 226 Q74 225 73 215 C60 213 54 204 54 189 V163
+      Q44 157 44 146 C44 137 48 130 55 126 V110 Q55 81 81 80 Z
+      M103 80 H147 V65 C147 52 138 45 125 45 C112 45 103 53 103 65 Z"/>
+    <clipPath id="pocket-cut"><use href="#pocket-shape" clip-rule="evenodd"/></clipPath>
+  </defs>
+  <use href="#pocket-shape" fill="#FAF8F2"/>
+  <g clip-path="url(#pocket-cut)">
+    <path fill="#8DB9E7" d="M142 21 Q171 35 169 68 V80 H178 Q203 86 204 104 L218 172 L203 200 L190 218 L175 221 L164 234 L150 221 V216 H129 L141 206 H170 Q188 206 188 189 V111 Q188 92 174 87 H157 V64 Q159 34 142 21 Z"/>
+    <path fill="#8DB9E7" d="M97 81 V64 Q97 40 125 39 Q141 39 147 54 Q137 46 127 48 Q106 49 106 66 V81 Z"/>
+    <path fill="#E9A5BE" d="M42 144 Q48 154 57 151 Q67 148 73 137 Q76 149 64 161 L54 169 L44 159 Z M55 175 Q58 206 81 206 H141 L129 216 H101 L94 229 H72 L52 214 Z"/>
+  </g>
+  <g fill="none" stroke="#2E2767" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#pocket-shape" stroke-width="6"/>
+    <path stroke-width="4.3" d="M55 126 Q69 119 74 131 Q78 141 66 150 M177 155 Q181 170 194 171 Q204 171 208 164 M78 215 H103 M149 216 H170"/>
+    <path stroke-width="3.5" d="M112 133 Q122 143 133 133"/>
+  </g>
+  <g fill="#2E2767">
+    <circle cx="98" cy="115.5" r="5.4"/><circle cx="147" cy="115.5" r="5.4"/>
+    <path transform="translate(113 178)" d="M-1.7 .4 a3.8 3.8 0 1 1 3.4 0 l1 5.2 h-5.4 Z"/>
+  </g>
+</svg>

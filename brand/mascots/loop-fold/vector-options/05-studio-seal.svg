@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="seal-title seal-desc">
+  <title id="seal-title">Abliterato: Studio seal</title>
+  <desc id="seal-desc">An ivory mascot in an indigo circular seal. Its arch breaks the rim, and its raised hand and blue and pink shadows remain visible inside.</desc>
+  <defs>
+    <path id="seal-portrait" fill-rule="evenodd" clip-rule="evenodd" d="
+      M52 220 C57 205 58 186 61 170 C54 163 53 153 58 146 Q63 137 72 137
+      C75 110 87 89 109 80 C106 64 108 48 117 35 C126 22 139 17 152 20
+      C170 24 180 41 176 60 Q174 72 166 83 C182 93 193 110 195 133
+      C196 152 202 165 208 176 Q215 192 205 204 L202 225 L169 244 L78 242 Z
+      M125 73 C124 58 128 46 137 41 C146 36 156 40 159 48 Q163 61 154 76 Q140 71 125 73 Z"/>
+    <clipPath id="seal-bust"><circle cx="128" cy="142" r="85"/><path d="M87 8 H190 V98 H87 Z"/></clipPath>
+    <clipPath id="seal-paint"><use href="#seal-portrait" clip-rule="evenodd"/></clipPath>
+    <clipPath id="seal-hole"><path clip-rule="evenodd" d="M0 0 H256 V256 H0 Z M125 73 C124 58 128 46 137 41 C146 36 156 40 159 48 Q163 61 154 76 Q140 71 125 73 Z"/></clipPath>
+  </defs>
+  <circle cx="128" cy="142" r="95" fill="#2E2767" clip-path="url(#seal-hole)"/>
+  <g clip-path="url(#seal-bust)">
+    <use href="#seal-portrait" fill="#FAF8F2"/>
+    <g clip-path="url(#seal-paint)">
+      <path fill="#8DB9E7" d="M151 19 C173 31 174 62 157 83 C173 95 184 114 185 136 C185 155 191 171 200 183 Q204 194 197 198 Q187 203 172 184 C176 205 187 217 203 215 L167 245 H221 V16 Z"/>
+      <path fill="#8DB9E7" d="M120.8 75.6 C118.2 55.8 125 37.4 137.8 32.2 Q155.5 26.4 163.3 45.4 Q151.6 37.4 140.2 43.8 Q127.4 52.6 129 74.5 Z"/>
+      <path fill="#E9A5BE" d="M53 157 Q62 178 76 163 Q85 155 90 146 Q93 160 81 174 Q70 185 65 198 L51 186 Z M57 188 Q71 211 98 220 Q121 226 147 225 L149 239 H52 Z"/>
+    </g>
+    <use href="#seal-portrait" fill="none" stroke="#2E2767" stroke-width="3.3" stroke-linejoin="round"/>
+    <path d="M72 137 C80 133 88 136 90 143 C93 151 87 157 79 164 Q71 171 68 177 M173 183 Q187 206 204 202" fill="none" stroke="#2E2767" stroke-width="3.1" stroke-linecap="round"/>
+    <g fill="#2E2767">
+      <circle cx="102" cy="119" r="5"/><circle cx="145" cy="123" r="5"/>
+      <path transform="translate(115 191) rotate(4)" d="M-1.5 .2 a3.45 3.45 0 1 1 3 0 l1 4.9 h-5 Z"/>
+    </g>
+    <path d="M113 135 Q120 144 130 136" fill="none" stroke="#2E2767" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+</svg>
