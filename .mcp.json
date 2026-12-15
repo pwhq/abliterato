@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "abliterato": {
+      "command": "bun",
+      "args": ["run", "server/src/stdio.ts"]
+    }
+  }
+}
