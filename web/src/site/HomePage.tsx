@@ -7,10 +7,10 @@ import { Requirements } from "./Requirements";
 import { UseCases } from "./UseCases";
 import { Layout } from "../components/Layout";
 
-export function HomePage({ sourceRepository }: { sourceRepository?: string }): React.JSX.Element {
+export function HomePage(): React.JSX.Element {
   return (
     <Layout>
-      <Hero sourceRepository={sourceRepository} />
+      <Hero />
       <UseCases />
       <ForAgents />
       <HowItWorks />

@@ -11,14 +11,12 @@ import { TermsPage } from "./site/TermsPage";
 export interface PageData {
   /** The agents guide, rendered from docs/agents.md. */
   readonly agentsHtml?: string;
-  /** Present on the home page once the source repository is public. */
-  readonly sourceRepository?: string;
 }
 
 function Page({ path, data }: { path: string; data?: PageData }): React.JSX.Element {
   switch (path) {
     case "/":
-      return <HomePage sourceRepository={data?.sourceRepository} />;
+      return <HomePage />;
     case "/agents":
       return <AgentsPage html={data?.agentsHtml} />;
     case "/changelog":

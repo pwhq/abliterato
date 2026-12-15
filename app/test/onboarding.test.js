@@ -11,6 +11,8 @@ const CATALOG = [
 ];
 
 function fixture(t, { memGB = 48, install, trial = async () => 'hello', pictureBytes = 0, pictureFailures = 0 } = {}) {
+  // Exercise the real preflight against the same machine as the fixture's model catalog.
+  t.mock.method(os, 'totalmem', () => memGB * 2 ** 30);
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'abl-ob-'));
   t.after(() => fs.rmSync(home, { recursive: true, force: true }));
   const ready = new Set(), order = [], events = [];

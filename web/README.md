@@ -11,7 +11,7 @@ The consumer landing page, pre-rendered to static HTML into `web/dist`.
 | `bun run start` | Serves `web/dist` on loopback with clean URLs and the `/download` redirect |
 | `bun web/scripts/screenshots.ts` | Full-page screenshots at 1440 and 390 px, light and dark, into `web/.build/screenshots` |
 
-Set `SITE_URL` to your canonical origin. Local builds default to no origin. Set `SITE_ENV=preview` or `SEO_NOINDEX=1` to prevent indexing. Set `SOURCE_REPOSITORY` to the HTTPS GitHub URL after the GPL source is publicly accessible. The build embeds the link in the home page without contacting GitHub.
+Set `SITE_URL` to your canonical origin. Local builds default to no origin. Set `SITE_ENV=preview` or `SEO_NOINDEX=1` to prevent indexing. The home page links to the public source without contacting GitHub when it loads.
 
 ## Where things live
 

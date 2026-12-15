@@ -1,3 +1,4 @@
+import { SOURCE_REPOSITORY } from "./content";
 import { DocPage } from "../components/DocPage";
 
 export function TermsPage(): React.JSX.Element {
@@ -33,11 +34,12 @@ export function TermsPage(): React.JSX.Element {
       </p>
       <h2>Software and model licenses</h2>
       <p>
-        Abliterato’s first-party software is licensed under the{" "}
+        <a href={SOURCE_REPOSITORY}>Abliterato’s first-party source code</a> is licensed under the{" "}
         <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License, version 3 only</a>. You can use,
         modify and redistribute it, including for a fee, under that license. The website account terms do not limit
-        those rights. Only Paraworks builds are official Abliterato releases. Third-party components and model weights
-        keep their own licenses. The Qwen image model downloaded during setup is for non-commercial use under the{" "}
+        those rights. For an earlier download, see the license supplied with that version. Only Paraworks builds are
+        official Abliterato releases. Third-party components and model weights keep their own licenses. The Qwen image
+        model downloaded during setup is for non-commercial use under the{" "}
         <a href="https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE">Qwen Research License</a>.
       </p>
       <h2>External services</h2>

@@ -118,6 +118,9 @@ for (const width of [1280, 390]) {
       });
       await page.goto(origin);
       expect(await page.locator("h1").innerText()).toBe(TAGLINE);
+      const source = page.getByRole("link", { name: "Open Source on GitHub" });
+      expect(await source.getAttribute("href")).toBe("https://github.com/pwhq/abliterato");
+      expect(await source.isVisible()).toBe(true);
       expect(await page.locator(".dictionary-intro > p").innerText()).toBe(
         "Abliterato is a local, unrestricted, and free all-in-one AI app like Claude or ChatGPT.",
       );

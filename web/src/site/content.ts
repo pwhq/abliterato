@@ -1,4 +1,5 @@
 export const SITE_NAME = "Abliterato";
+export const SOURCE_REPOSITORY = "https://github.com/pwhq/abliterato";
 export const TAGLINE = "Uncensored AI on Your Computer";
 export const DESCRIPTION = "Abliterato is a local, unrestricted, and free all-in-one AI app like Claude or ChatGPT.";
 

@@ -11,10 +11,6 @@ import { discoveryFiles, resolveSeoConfig, socialImage } from "./src/site/seo";
 const directory = new URL("./dist/", import.meta.url);
 const browserMaps = new URL("./.build/browser-sourcemaps/", import.meta.url);
 const seo = resolveSeoConfig();
-const repository = process.env.SOURCE_REPOSITORY?.trim();
-if (repository && !/^https:\/\/github\.com\/[a-z\d-]+\/[a-z\d_.-]+$/i.test(repository)) {
-  throw new Error("SOURCE_REPOSITORY must be the HTTPS URL of a public GitHub repository.");
-}
 await rm(directory, { recursive: true, force: true });
 await rm(browserMaps, { recursive: true, force: true });
 
@@ -65,12 +61,7 @@ const AGENT_NOTE =
 const agentsHtml = await renderAgentsDoc();
 for (const page of [...pages, notFoundPage]) {
   const filename = page.path === "/" ? "index.html" : `${page.path.slice(1)}.html`;
-  const data =
-    page.path === "/agents"
-      ? { agentsHtml }
-      : page.path === "/" && repository
-        ? { sourceRepository: repository }
-        : undefined;
+  const data = page.path === "/agents" ? { agentsHtml } : undefined;
   if (!(await Bun.file(new URL(`.${socialImage(page)}`, directory)).exists())) {
     throw new Error(`${page.path} has no social card. Run \`bun run brand -- --og\`.`);
   }

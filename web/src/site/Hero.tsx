@@ -1,11 +1,11 @@
 import { Fragment } from "react";
-import { DESCRIPTION, TAGLINE } from "./content";
+import { DESCRIPTION, SOURCE_REPOSITORY, TAGLINE } from "./content";
 import { DownloadCount } from "./DownloadCount";
 import { ProductDemo } from "./ProductDemo";
 import { PlatformDownload } from "../components/DownloadButton";
 import { HoverGrid } from "../components/HoverGrid";
 
-export function Hero({ sourceRepository }: { sourceRepository?: string }): React.JSX.Element {
+export function Hero(): React.JSX.Element {
   return (
     <section className="workbench">
       <div className="hover-grid">
@@ -23,14 +23,12 @@ export function Hero({ sourceRepository }: { sourceRepository?: string }): React
             <p>{DESCRIPTION}</p>
             <PlatformDownload className="mt-8 max-w-full self-start [&>a]:shrink" />
             <DownloadCount />
-            {sourceRepository && (
-              <a className="control mt-3 gap-2 self-start" href={sourceRepository}>
-                <span aria-hidden="true" className="font-mono">
-                  &lt;/&gt;
-                </span>
-                Open Source on GitHub
-              </a>
-            )}
+            <a className="control mt-3 gap-2 self-start" href={SOURCE_REPOSITORY}>
+              <span aria-hidden="true" className="font-mono">
+                &lt;/&gt;
+              </span>
+              Open Source on GitHub
+            </a>
           </div>
           <div className="dictionary-entry-text">
             <p className="dictionary-term">
