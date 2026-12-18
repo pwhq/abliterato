@@ -54,6 +54,9 @@ async function main() {
     assert.equal(await fs.realpath(state.cli), await fs.realpath(cli));
     assert.equal(state.app, version);
     const portable = target !== 'macos-arm64';
+    if (process.platform === 'linux') {
+      execFileSync('/usr/bin/python3', ['-I', '-c', 'import runpy, sys; runpy.run_path(sys.argv[1])', path.join(engine, 'workspace/notify-linux.py')]);
+    }
     if (!portable) {
       for (const name of ['.venv', 'python', 'bin/uv']) assert.equal(await fs.stat(path.join(fixture.home, name)).catch(() => null), null);
     }
@@ -79,7 +82,13 @@ async function main() {
     );
     await page.locator('#closeSettings').click();
     await send(page, 'Hello from the packaged app');
-    await expectTask(page, 'done');
+    try {
+      await expectTask(page, 'done');
+    } catch (error) {
+      const { thread } = await page.evaluate(() => window.abimg.workspace.state());
+      const task = thread.task || {};
+      throw new Error(`Packaged inference: ${JSON.stringify({ status: task.status, activity: task.activity, phase: task.replyPhase })}`, { cause: error });
+    }
     assert.equal(await page.locator('[data-role=assistant] p').innerText(), 'OK');
     const { thread } = await page.evaluate(() => window.abimg.workspace.state());
     assert.equal(thread.messages.at(-1).model, 'Tiny fixture');

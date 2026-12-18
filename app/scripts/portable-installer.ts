@@ -65,9 +65,9 @@ export function buildInstaller(target: "win32" | "linux", source: string, file: 
 Version: ${version}
 Architecture: amd64
 Maintainer: Paraworks LLC <support@paraworks.co>
-Section: graphics
+Section: utils
 Priority: optional
-Depends: libgtk-3-0 | libgtk-3-0t64, libnss3, libasound2 | libasound2t64, libxss1, libgbm1, libnotify-bin (>= 0.8.0), python3-gi, gir1.2-atspi-2.0
+Depends: libgtk-3-0 | libgtk-3-0t64, libnss3, libasound2 | libasound2t64, libxss1, libgbm1, python3-gi, gir1.2-notify-0.7, gir1.2-atspi-2.0
 Description: Offline personal agent workspace
 `,
   );
