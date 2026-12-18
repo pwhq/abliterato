@@ -1,70 +1,28 @@
-name: Qualify local installers
-
-on:
-  workflow_dispatch:
-    inputs:
-      portable_only:
-        description: Qualify the Windows and Linux installers only
-        type: boolean
-        default: false
-
+name: Diagnose the retained Windows candidate
+on: workflow_dispatch
 permissions:
   contents: read
-
+  actions: read
 jobs:
-  installer:
-    strategy:
-      fail-fast: false
-      matrix:
-        target: ${{ fromJSON(inputs.portable_only && '["windows-x64","linux-x64"]' || '["windows-x64","linux-x64","macos-arm64"]') }}
-    runs-on: ${{ fromJSON('{"windows-x64":"windows-2022","linux-x64":"ubuntu-22.04","macos-arm64":"macos-15"}')[matrix.target] }}
-    timeout-minutes: 90
-    env:
-      ABIMG_DMG_NO_LAYOUT: "1"
+  installed-worker:
+    runs-on: windows-2022
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: { persist-credentials: false }
-      - uses: ./.github/actions/setup
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with: { python-version: "3.12" }
-      - if: runner.os == 'Windows'
-        name: Install pinned Inno Setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: candidate-windows-x64
+          run-id: 50199416120
+          github-token: ${{ github.token }}
+          path: candidate
+      - name: Install the exact EXE and time framed inference
         shell: pwsh
         run: |
-          $setup = Join-Path $env:RUNNER_TEMP 'innosetup-6.7.4.exe'
-          $dir = Join-Path $env:RUNNER_TEMP 'inno'
-          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe' -OutFile $setup
-          if ((Get-FileHash $setup -Algorithm SHA256).Hash -ne 'a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c') { throw 'Installer compiler checksum mismatch.' }
-          $result = Start-Process $setup -Wait -PassThru -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/PORTABLE=1',"/DIR=`"$dir`""
-          if ($result.ExitCode -ne 0 -or !(Test-Path "$dir\ISCC.exe")) { throw 'Installer compiler setup failed.' }
-          "ISCC=$dir\ISCC.exe" >> $env:GITHUB_ENV
-      - if: runner.os != 'macOS'
-        run: python -m pip install -r app/scripts/portable-build-requirements.txt
-      - if: runner.os != 'macOS'
-        run: python app/scripts/build-portable.py
-      - if: runner.os == 'macOS'
-        run: bun run --cwd app fetch:runtime
-      - run: python app/scripts/build-workspace.py
-      - run: bun run package
-      - if: runner.os == 'macOS'
-        run: bun run --cwd app dmg
-      - id: archive
-        shell: bash
-        run: echo "file=$(bun app/scripts/archive-name.ts '${{ matrix.target }}')" >> "$GITHUB_OUTPUT"
-      - name: Keep packaged candidates for native diagnosis
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: candidate-${{ matrix.target }}
-          path: app/dist/${{ steps.archive.outputs.file }}
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 3
-      - if: runner.os != 'Linux'
-        run: bun run qualify app/dist/${{ steps.archive.outputs.file }}
-      - if: runner.os == 'Linux'
-        env:
-          ABLITERATO_QUALIFY_SYSTEM_DEB: "1"
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y ./app/dist/${{ steps.archive.outputs.file }}
-          xvfb-run -a bun run qualify app/dist/${{ steps.archive.outputs.file }}
+          $dir = Join-Path $env:RUNNER_TEMP 'Abliterato fixture'
+          $installer = (Get-ChildItem candidate/*.exe).FullName
+          Get-FileHash $installer -Algorithm SHA256
+          $result = Start-Process $installer -Wait -PassThru -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOCLOSEAPPLICATIONS','/QUALIFY',"/DIR=`"$dir`""
+          if ($result.ExitCode -ne 0) { throw 'Install failed' }
+          $env:WORKER = Join-Path $dir 'resources/engine/workspace/abliterato-chat.exe'
+          node app/test/fixtures/worker-timing.cjs
