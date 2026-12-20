@@ -7,9 +7,7 @@ The first-party software is licensed under [GPL version 3 only](LICENSE). You ma
 
 The 2.0 desktop workspace lets you chat with local models, make and revise pictures in the same conversation, and give an agent work to do with your files and apps. Review proposed changes, leave tasks running in the background, and return to their results. Sign in on the website to download. The installed app runs without an account, cloud inference or telemetry. Version 2.0 extends the image generation and editing already available in Abliterato 1.x.
 
-Image generation and editing use [Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) and an abliterated text encoder. macOS requires Apple silicon and uses MLX. The Windows x64 and Linux x64 build targets use
-a local stable-diffusion.cpp CPU backend, GGUF weights and a bundled runtime. The site
-lists a binary only after it has been published; a build target is not a released download.
+Choose a desktop build for your operating system and processor from the [download catalog](https://abliterato.com/#downloads). For pictures, Windows x64 and Linux x64 use stable-diffusion.cpp on the CPU; macOS arm64 uses MLX. Both engines run [Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) locally.
 
 - [Website](https://abliterato.com), [published downloads](https://abliterato.com/downloads.json), [changelog](https://abliterato.com/changelog)
 - Agents and scripts: [docs/agents.md](docs/agents.md) (local MCP + REST server)
@@ -19,7 +17,7 @@ lists a binary only after it has been published; a build target is not a release
 
 | Path              | What it is                                                                                                       |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `abimg`, `lib/`   | The engine: Python CLI + unix-socket daemon over [mflux](https://github.com/mflux-community/mflux) (MLX/Metal)    |
+| `abimg`, `lib/`   | The image CLI and its CPU and MLX backends                                                                       |
 | `app/`            | The desktop workspace (Electron): chats, local workers, approvals, schedules, image studio, Setup and packaging |
 | `server/`         | Local MCP + REST server on `127.0.0.1:4848` so agents can generate and edit images (`bun run server`)            |
 | `web/`            | The landing page, pre-rendered by Bun                                                      |
@@ -43,35 +41,29 @@ Keep the extracted executable and its resources together. The x64 packages use t
 
 On an x64 Linux desktop without a DEB package manager, the same download contains the relocatable application. In an empty folder, run `ar p /path/to/Abliterato.deb data.tar.xz | tar -xJf - ./opt/abliterato`, then open `./opt/abliterato/Abliterato`. As with the older tarball, portable use needs Electron's system libraries and user-namespace sandbox support.
 
-**macOS command-line installer:**
-
-```sh
-curl -fsSL https://abliterato.com/install.sh | bash
-```
-
-The script (`web/public/install.sh`) checks the Mac, uses the signed-in browser download from Downloads (or `ABLITERATO_DMG`), verifies it against the release's
-SHA-256 in the publisher’s download manifest, copies the app to `/Applications` without sudo and opens it. It ends with
-`ABLITERATO_INSTALL_OK <path>`, or a line starting `error:` and a non-zero exit. `ABLITERATO_NO_OPEN=1` skips opening
-the app; `ABLITERATO_APP_DIR` picks another folder. Running it again updates the app.
-
-If macOS cannot verify an unnotarized download, press Done and open System Settings → Privacy & Security → **Open Anyway**.
+The [installation guide](docs/agents.md#install-the-app) includes the optional macOS command-line installer. The [build and test guide](docs/release.md) covers packaging and native verification on all three platforms.
 
 ## Develop
 
 Use Bun for the workspace. For a model-free check, install dependencies and follow [the build and test guide](docs/release.md).
 
-For the Apple silicon MLX engine, the checkout setup is:
+To work on the site or run the model-free server tests on any platform:
 
 ```sh
-bun install                        # JS workspaces: app, web, server
+bun install
+bun test server/tests web/tests
+bun run dev                        # landing page with hot reload
+```
+
+For the desktop app, follow the [native build instructions](docs/release.md#build-the-desktop-packages) for your platform. To run the MLX image CLI from a source checkout on Apple silicon:
+
+```sh
 bun run --cwd app fetch:runtime    # uv + CPython 3.13 + the wheelhouse into app/vendor (gitignored)
 ./setup.sh                         # creates .venv from lib/requirements.lock (offline from the wheelhouse)
 ./download.sh                      # models + LoRAs from lib/models.json (~35 GB, one time)
 ./abimg "a red fox in snow, photo" --size 768x768   # first image
 ./abimg gui                        # the desktop app (packaged build if present, else the dev app)
 bun run server                     # MCP + REST on http://127.0.0.1:4848
-bun run dev                        # landing page with hot reload
-bun run check                      # static checks and the full suite, including Electron and browser journeys
 ```
 
 ### The CLI

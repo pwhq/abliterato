@@ -26,6 +26,7 @@ subprocess.run([cmake, '--build', str(build), '--config', 'Release', '--parallel
 subprocess.run([cmake, '--install', str(build), '--config', 'Release', '--prefix', str(dest), '--component', 'workspace'], check=True)
 if target == 'linux':
     shutil.copy2(APP / 'native/controls-linux.py', dest / 'controls-linux.py')
+    shutil.copy2(APP / 'native/notify-linux.py', dest / 'notify-linux.py')
 elif target == 'win32':
     framework = Path(os.environ['WINDIR']) / 'Microsoft.NET/Framework64/v4.0.30319'
     references = [framework / 'WPF' / name for name in ['UIAutomationClient.dll', 'UIAutomationTypes.dll', 'WindowsBase.dll']]

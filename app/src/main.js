@@ -458,6 +458,7 @@ function keepAwake(on) { // a long download should not stop because the computer
   else if (!on && awake != null) { powerSaveBlocker.stop(awake); awake = null; }
 }
 const notifications = createNotifications({ directory: DATA, Notification, platform: process.platform,
+  linuxHelper: app.isPackaged ? path.join(P.WORKERS, 'notify-linux.py') : path.join(__dirname, '../native/notify-linux.py'),
   soundDirectory: app.isPackaged ? process.resourcesPath : path.join(ASSETS, 'notification-sounds'),
   packaged: app.isPackaged, headless: !!process.env.ABIMG_HEADLESS, focused: () => !!BrowserWindow.getFocusedWindow(),
   play: sound => send({ type: 'notification', sound }),

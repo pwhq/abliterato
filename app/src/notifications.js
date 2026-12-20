@@ -26,10 +26,8 @@ const bodies = new Map([
 ]);
 
 // Electron's libnotify backend omits the freedesktop sound hints, including suppress-sound.
-function showLinuxBanner({ body, soundFile, signal, clicked, failed }) {
-  return execFile('/usr/bin/notify-send', ['--app-name=Abliterato', '--icon=abliterato', '--hint=string:desktop-entry:abliterato',
-    soundFile ? `--hint=string:sound-file:${soundFile}` : '--hint=boolean:suppress-sound:true',
-    '--action=default=Open', '--', 'Abliterato', body], { signal, maxBuffer: 8192 }, (error, result) => {
+function showLinuxBanner({ helper, body, soundFile, signal, clicked, failed }) {
+  return execFile('/usr/bin/python3', ['-I', helper, body, soundFile || ''], { signal, maxBuffer: 8192 }, (error, result) => {
     if (signal.aborted) return;
     if (result.trim() === 'default') clicked();
     else if (error) failed(error.message);
@@ -37,7 +35,7 @@ function showLinuxBanner({ body, soundFile, signal, clicked, failed }) {
 }
 
 function createNotifications({ directory, Notification, platform, packaged, headless, focused, play, open, failed,
-  soundDirectory, linuxBanner = showLinuxBanner }) {
+  soundDirectory, linuxHelper, linuxBanner = showLinuxBanner }) {
   const file = path.join(directory, 'notifications.json');
   const linuxBanners = new Set();
   let settings;
@@ -89,7 +87,7 @@ function createNotifications({ directory, Notification, platform, packaged, head
       const clicked = () => open(target);
       if (platform === 'linux') {
         const controller = new AbortController();
-        const child = linuxBanner({ body, soundFile: sound ? path.join(soundDirectory, `${sound}.wav`) : null,
+        const child = linuxBanner({ helper: linuxHelper, body, soundFile: sound ? path.join(soundDirectory, `${sound}.wav`) : null,
           signal: controller.signal, clicked, failed: reason => failed(kind, reason) });
         linuxBanners.add(controller);
         child.once('close', () => linuxBanners.delete(controller));
