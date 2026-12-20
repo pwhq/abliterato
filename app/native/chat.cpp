@@ -9,6 +9,7 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <thread>
 #include <vector>
 
 using json = nlohmann::json;
@@ -57,6 +58,11 @@ struct Chat {
         if (!ctx || static_cast<int>(llama_n_ctx(ctx.get())) < count + reply_limit) {
             ctx.reset();
             auto params = llama_context_default_params();
+            // ggml's default pool has four threads. Oversubscribing a one- or two-CPU
+            // desktop can spend more time waiting at decode barriers than doing inference.
+            const int cpus = static_cast<int>(std::max(1u, std::thread::hardware_concurrency()));
+            params.n_threads = std::min(params.n_threads, cpus);
+            params.n_threads_batch = std::min(params.n_threads_batch, cpus);
             // Grow in small buckets so the next turn can usually keep this context.
             params.n_ctx = std::min(max_context, ((count + reply_limit + 2047) / 2048) * 2048);
             params.n_batch = batch_size;
